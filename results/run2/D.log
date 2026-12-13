@@ -1,0 +1,109 @@
+[actuator] /dev/brake up: 1 kHz, tick prio 63, divergence tolerance 0.30 m/s^2, envelope [-8, 3]
+[loadgen] 2 spinning threads (50% duty) + 1 I/O thread at SCHED_FIFO 10
+[actuator] cycle 103: registered pid 7282713 v1 token 1 (claims ownership)
+[accd v1 pid 7282713] token 1, cold start at cycle 103, claiming the actuator
+[actuator] cycle 104: owner token 0 (v0) -> 1 (v1)
+[swapd     3.26 ms] /system/bin/accd-v1 pid 7282713 owns /dev/brake (token 1) from cycle 106
+--- naive 1/10 -> accd-v2
+[swapd     0.13 ms] NAIVE restart: stopping v1 (pid 7282713) at cycle 2120
+[swapd     6.52 ms] old controller gone after 6.38 ms; starting /system/ota/accd-v2
+[actuator] cycle 2126: controller token 1 pid 7282713 v1 removed (closed /dev/brake (exit or crash))
+[accd v2 pid 7331866] token 2, cold start at cycle 2127, claiming the actuator
+[actuator] cycle 2127: registered pid 7331866 v2 token 2 (claims ownership)
+[actuator] cycle 2128: owner token 0 (v0) -> 2 (v2)
+[swapd    15.65 ms] new controller pid 7331866 owns /dev/brake after 15.51 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=7 fallback_delta=0 late_delta=0 cycles=2120..2136 gap_ms=15.55 from=v1
+--- naive 2/10 -> accd-v1
+[swapd     0.17 ms] NAIVE restart: stopping v2 (pid 7331866) at cycle 3650
+[swapd     6.36 ms] old controller gone after 6.19 ms; starting /system/bin/accd-v1
+[actuator] cycle 3656: controller token 2 pid 7331866 v2 removed (closed /dev/brake (exit or crash))
+[actuator] cycle 3656: registered pid 7389209 v1 token 3 (claims ownership)
+[accd v1 pid 7389209] token 3, cold start at cycle 3656, claiming the actuator
+[actuator] cycle 3657: owner token 0 (v0) -> 3 (v1)
+[swapd    15.13 ms] new controller pid 7389209 owns /dev/brake after 14.95 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=6 fallback_delta=0 late_delta=0 cycles=3650..3665 gap_ms=14.98 from=v2
+--- naive 3/10 -> accd-v2
+[swapd     0.13 ms] NAIVE restart: stopping v1 (pid 7389209) at cycle 5178
+[swapd     0.32 ms] old controller gone after 0.19 ms; starting /system/ota/accd-v2
+[accd v2 pid 7442458] token 4, cold start at cycle 5179, claiming the actuator
+[actuator] cycle 5178: controller token 3 pid 7389209 v1 removed (closed /dev/brake (exit or crash))
+[actuator] cycle 5179: registered pid 7442458 v2 token 4 (claims ownership)
+[actuator] cycle 5180: owner token 0 (v0) -> 4 (v2)
+[swapd     8.82 ms] new controller pid 7442458 owns /dev/brake after 8.69 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=5178..5187 gap_ms=8.70 from=v1
+--- naive 4/10 -> accd-v1
+[swapd     0.15 ms] NAIVE restart: stopping v2 (pid 7442458) at cycle 6696
+[swapd     0.35 ms] old controller gone after 0.19 ms; starting /system/bin/accd-v1
+[actuator] cycle 6696: controller token 4 pid 7442458 v2 removed (closed /dev/brake (exit or crash))
+[accd v1 pid 7503900] token 5, cold start at cycle 6697, claiming the actuator
+[actuator] cycle 6697: registered pid 7503900 v1 token 5 (claims ownership)
+[actuator] cycle 6698: owner token 0 (v0) -> 5 (v1)
+[swapd     9.45 ms] new controller pid 7503900 owns /dev/brake after 9.29 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=6696..6706 gap_ms=9.31 from=v2
+--- naive 5/10 -> accd-v2
+[actuator] cycle 8225: controller token 5 pid 7503900 v1 removed (closed /dev/brake (exit or crash))
+[actuator] cycle 8226: registered pid 7561243 v2 token 6 (claims ownership)
+[actuator] cycle 8227: owner token 0 (v0) -> 6 (v2)
+[accd v2 pid 7561243] token 6, cold start at cycle 8226, claiming the actuator
+[swapd     0.15 ms] NAIVE restart: stopping v1 (pid 7503900) at cycle 8225
+[swapd     0.24 ms] old controller gone after 0.09 ms; starting /system/ota/accd-v2
+[swapd     8.91 ms] new controller pid 7561243 owns /dev/brake after 8.76 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=8225..8234 gap_ms=8.77 from=v1
+--- naive 6/10 -> accd-v1
+[swapd     0.16 ms] NAIVE restart: stopping v2 (pid 7561243) at cycle 9743
+[swapd     0.29 ms] old controller gone after 0.13 ms; starting /system/bin/accd-v1
+[actuator] cycle 9743: controller token 6 pid 7561243 v2 removed (closed /dev/brake (exit or crash))
+[actuator] cycle 9744: registered pid 7618585 v1 token 7 (claims ownership)
+[accd v1 pid 7618585] token 7, cold start at cycle 9744, claiming the actuator
+[actuator] cycle 9745: owner token 0 (v0) -> 7 (v1)
+[swapd     9.52 ms] new controller pid 7618585 owns /dev/brake after 9.36 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=9743..9753 gap_ms=9.39 from=v2
+--- naive 7/10 -> accd-v2
+[actuator] cycle 11272: controller token 7 pid 7618585 v1 removed (closed /dev/brake (exit or crash))
+[swapd     0.15 ms] NAIVE restart: stopping v1 (pid 7618585) at cycle 11272
+[swapd     0.26 ms] old controller gone after 0.11 ms; starting /system/ota/accd-v2
+[actuator] cycle 11273: registered pid 7675930 v2 token 8 (claims ownership)
+[accd v2 pid 7675930] token 8, cold start at cycle 11273, claiming the actuator
+[actuator] cycle 11274: owner token 0 (v0) -> 8 (v2)
+[swapd     8.83 ms] new controller pid 7675930 owns /dev/brake after 8.67 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=11272..11280 gap_ms=8.69 from=v1
+--- naive 8/10 -> accd-v1
+[swapd     0.16 ms] NAIVE restart: stopping v2 (pid 7675930) at cycle 12790
+[swapd     0.32 ms] old controller gone after 0.16 ms; starting /system/bin/accd-v1
+[actuator] cycle 12790: controller token 8 pid 7675930 v2 removed (closed /dev/brake (exit or crash))
+[accd v1 pid 7729177] token 9, cold start at cycle 12791, claiming the actuator
+[actuator] cycle 12791: registered pid 7729177 v1 token 9 (claims ownership)
+[actuator] cycle 12792: owner token 0 (v0) -> 9 (v1)
+[swapd     9.39 ms] new controller pid 7729177 owns /dev/brake after 9.22 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=12790..12800 gap_ms=9.25 from=v2
+--- naive 9/10 -> accd-v2
+[actuator] cycle 14319: controller token 9 pid 7729177 v1 removed (closed /dev/brake (exit or crash))
+[swapd     0.14 ms] NAIVE restart: stopping v1 (pid 7729177) at cycle 14319
+[swapd     0.23 ms] old controller gone after 0.08 ms; starting /system/ota/accd-v2
+[actuator] cycle 14320: registered pid 7790618 v2 token 10 (claims ownership)
+[accd v2 pid 7790618] token 10, cold start at cycle 14320, claiming the actuator
+[actuator] cycle 14321: owner token 0 (v0) -> 10 (v2)
+[swapd     8.65 ms] new controller pid 7790618 owns /dev/brake after 8.50 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=14319..14327 gap_ms=8.52 from=v1
+--- naive 10/10 -> accd-v1
+[swapd     0.15 ms] NAIVE restart: stopping v2 (pid 7790618) at cycle 15837
+[swapd     0.29 ms] old controller gone after 0.14 ms; starting /system/bin/accd-v1
+[actuator] cycle 15837: controller token 10 pid 7790618 v2 removed (closed /dev/brake (exit or crash))
+[accd v1 pid 7847961] token 11, cold start at cycle 15838, claiming the actuator
+[actuator] cycle 15838: registered pid 7847961 v1 token 11 (claims ownership)
+[actuator] cycle 15839: owner token 0 (v0) -> 11 (v1)
+[swapd     9.44 ms] new controller pid 7847961 owns /dev/brake after 9.28 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=15837..15847 gap_ms=9.31 from=v2
+--- naive restart while the lead car brakes hard -> accd-v2
+[swapd 21135.53 ms] cycle 38501: simulated time 8.501 s into the 30 s traffic pattern
+[swapd     0.12 ms] NAIVE restart: stopping v1 (pid 7847961) at cycle 38508
+[swapd     1.04 ms] old controller gone after 0.93 ms; starting /system/ota/accd-v2
+[actuator] cycle 38509: controller token 11 pid 7847961 v1 removed (closed /dev/brake (exit or crash))
+[actuator] cycle 38510: registered pid 7921690 v2 token 12 (claims ownership)
+[accd v2 pid 7921690] token 12, cold start at cycle 38510, claiming the actuator
+[actuator] cycle 38511: owner token 0 (v0) -> 12 (v2)
+[swapd     9.96 ms] new controller pid 7921690 owns /dev/brake after 9.84 ms, cold state (integrator reset)
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=38508..38518 gap_ms=9.88 from=v1
+[accd v2 pid 7921690] actuator stopped
+[actuator] SUMMARY cycles=40417 missed=31 fallback=0 late=0 dup=0 rejected=0 envelope=0 handoffs=12 faults=13 skipped_periods=0 active_lat_mean_us=9.7 active_lat_max_us=295.7 release_jitter_max_us=597.6
+[actuator] wrote /data/ota/run2/D.csv (40417 cycles) and /data/ota/run2/D.csv.marks

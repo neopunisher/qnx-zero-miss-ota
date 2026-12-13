@@ -1,0 +1,539 @@
+=== A: baseline, accd-v1 alone, 60 s, loadgen at prio 10 ===
+[swapd     6.08 ms] /system/bin/accd-v1 pid 749593 owns /dev/brake (token 1) from cycle 85
+[actuator] SUMMARY cycles=64012 missed=0 fallback=0 late=0 dup=0 rejected=0 envelope=0 handoffs=1 faults=0 skipped_periods=0 active_lat_mean_us=9.6 active_lat_max_us=81.7 release_jitter_max_us=244.3
+=== B: 100 live updates (v1 <-> v2) under load ===
+[swapd     3.32 ms] /system/bin/accd-v1 pid 851993 owns /dev/brake (token 1) from cycle 105
+--- swap 1/100 -> accd-v2
+[swapd   311.87 ms] phase HANDOFF: token 2 owns /dev/brake from cycle 2432; v1 stays warm as HOT STANDBY
+[swapd   817.91 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 818 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=2119..2937 from=v1 to=v2 handoff=2432 shadow_max_div=0.0800 total_ms=818
+--- swap 2/100 -> accd-v1
+[swapd   311.18 ms] phase HANDOFF: token 3 owns /dev/brake from cycle 3564; v2 stays warm as HOT STANDBY
+[swapd   817.20 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=3252..4069 from=v2 to=v1 handoff=3564 shadow_max_div=0.0559 total_ms=817
+--- swap 3/100 -> accd-v2
+[swapd   310.63 ms] phase HANDOFF: token 4 owns /dev/brake from cycle 4696; v1 stays warm as HOT STANDBY
+[swapd   816.67 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=4384..5201 from=v1 to=v2 handoff=4696 shadow_max_div=0.0673 total_ms=817
+--- swap 4/100 -> accd-v1
+[swapd   311.11 ms] phase HANDOFF: token 5 owns /dev/brake from cycle 5830; v2 stays warm as HOT STANDBY
+[swapd   817.16 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=5518..6335 from=v2 to=v1 handoff=5830 shadow_max_div=0.0638 total_ms=817
+--- swap 5/100 -> accd-v2
+[swapd   310.71 ms] phase HANDOFF: token 6 owns /dev/brake from cycle 6962; v1 stays warm as HOT STANDBY
+[swapd   816.75 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=6650..7467 from=v1 to=v2 handoff=6962 shadow_max_div=0.0582 total_ms=817
+--- swap 6/100 -> accd-v1
+[swapd   310.75 ms] phase HANDOFF: token 7 owns /dev/brake from cycle 8096; v2 stays warm as HOT STANDBY
+[swapd   816.78 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=7784..8601 from=v2 to=v1 handoff=8096 shadow_max_div=0.1281 total_ms=817
+--- swap 7/100 -> accd-v2
+[swapd   311.38 ms] phase HANDOFF: token 8 owns /dev/brake from cycle 9230; v1 stays warm as HOT STANDBY
+[swapd   817.43 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=8917..9735 from=v1 to=v2 handoff=9230 shadow_max_div=0.1181 total_ms=817
+--- swap 8/100 -> accd-v1
+[swapd   310.81 ms] phase HANDOFF: token 9 owns /dev/brake from cycle 10362; v2 stays warm as HOT STANDBY
+[swapd   816.84 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=10050..10867 from=v2 to=v1 handoff=10362 shadow_max_div=0.1128 total_ms=817
+--- swap 9/100 -> accd-v2
+[swapd   310.50 ms] phase HANDOFF: token 10 owns /dev/brake from cycle 11495; v1 stays warm as HOT STANDBY
+[swapd   816.54 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 816 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=11183..12000 from=v1 to=v2 handoff=11495 shadow_max_div=0.1124 total_ms=816
+--- swap 10/100 -> accd-v1
+[swapd   310.53 ms] phase HANDOFF: token 11 owns /dev/brake from cycle 12628; v2 stays warm as HOT STANDBY
+[swapd   816.57 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 816 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=12316..13133 from=v2 to=v1 handoff=12628 shadow_max_div=0.0701 total_ms=816
+--- swap 11/100 -> accd-v2
+[swapd   310.57 ms] phase HANDOFF: token 12 owns /dev/brake from cycle 13761; v1 stays warm as HOT STANDBY
+[swapd   816.61 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 816 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=13449..14266 from=v1 to=v2 handoff=13761 shadow_max_div=0.0733 total_ms=816
+--- swap 12/100 -> accd-v1
+[swapd   311.50 ms] phase HANDOFF: token 13 owns /dev/brake from cycle 14895; v2 stays warm as HOT STANDBY
+[swapd   817.54 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=14582..15400 from=v2 to=v1 handoff=14895 shadow_max_div=0.1135 total_ms=817
+--- swap 13/100 -> accd-v2
+[swapd   310.87 ms] phase HANDOFF: token 14 owns /dev/brake from cycle 16027; v1 stays warm as HOT STANDBY
+[swapd   816.90 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=15715..16532 from=v1 to=v2 handoff=16027 shadow_max_div=0.0877 total_ms=817
+--- swap 14/100 -> accd-v1
+[swapd   310.63 ms] phase HANDOFF: token 15 owns /dev/brake from cycle 17159; v2 stays warm as HOT STANDBY
+[swapd   816.68 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=16847..17664 from=v2 to=v1 handoff=17159 shadow_max_div=0.0811 total_ms=817
+--- swap 15/100 -> accd-v2
+[swapd   310.59 ms] phase HANDOFF: token 16 owns /dev/brake from cycle 18293; v1 stays warm as HOT STANDBY
+[swapd   816.65 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=17981..18798 from=v1 to=v2 handoff=18293 shadow_max_div=0.0731 total_ms=817
+--- swap 16/100 -> accd-v1
+[swapd   310.97 ms] phase HANDOFF: token 17 owns /dev/brake from cycle 19426; v2 stays warm as HOT STANDBY
+[swapd   817.02 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=19114..19931 from=v2 to=v1 handoff=19426 shadow_max_div=0.0720 total_ms=817
+--- swap 17/100 -> accd-v2
+[swapd   311.44 ms] phase HANDOFF: token 18 owns /dev/brake from cycle 20560; v1 stays warm as HOT STANDBY
+[swapd   817.47 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=20247..21065 from=v1 to=v2 handoff=20560 shadow_max_div=0.0881 total_ms=817
+--- swap 18/100 -> accd-v1
+[swapd   311.27 ms] phase HANDOFF: token 19 owns /dev/brake from cycle 21692; v2 stays warm as HOT STANDBY
+[swapd   817.30 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=21379..22197 from=v2 to=v1 handoff=21692 shadow_max_div=0.0588 total_ms=817
+--- swap 19/100 -> accd-v2
+[swapd   311.00 ms] phase HANDOFF: token 20 owns /dev/brake from cycle 22825; v1 stays warm as HOT STANDBY
+[swapd   817.03 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=22513..23330 from=v1 to=v2 handoff=22825 shadow_max_div=0.0668 total_ms=817
+--- swap 20/100 -> accd-v1
+[swapd   310.51 ms] phase HANDOFF: token 21 owns /dev/brake from cycle 23957; v2 stays warm as HOT STANDBY
+[swapd   816.55 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 816 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=23645..24462 from=v2 to=v1 handoff=23957 shadow_max_div=0.0559 total_ms=816
+--- swap 21/100 -> accd-v2
+[swapd   310.79 ms] phase HANDOFF: token 22 owns /dev/brake from cycle 25091; v1 stays warm as HOT STANDBY
+[swapd   816.84 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=24779..25596 from=v1 to=v2 handoff=25091 shadow_max_div=0.0893 total_ms=817
+--- swap 22/100 -> accd-v1
+[swapd   310.67 ms] phase HANDOFF: token 23 owns /dev/brake from cycle 26224; v2 stays warm as HOT STANDBY
+[swapd   816.72 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=25912..26729 from=v2 to=v1 handoff=26224 shadow_max_div=0.0689 total_ms=817
+--- swap 23/100 -> accd-v2
+[swapd   310.63 ms] phase HANDOFF: token 24 owns /dev/brake from cycle 27357; v1 stays warm as HOT STANDBY
+[swapd   816.67 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=27045..27862 from=v1 to=v2 handoff=27357 shadow_max_div=0.0613 total_ms=817
+--- swap 24/100 -> accd-v1
+[swapd   311.01 ms] phase HANDOFF: token 25 owns /dev/brake from cycle 28490; v2 stays warm as HOT STANDBY
+[swapd   817.06 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=28178..28995 from=v2 to=v1 handoff=28490 shadow_max_div=0.0649 total_ms=817
+--- swap 25/100 -> accd-v2
+[swapd   311.52 ms] phase HANDOFF: token 26 owns /dev/brake from cycle 29624; v1 stays warm as HOT STANDBY
+[swapd   817.56 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=29311..30129 from=v1 to=v2 handoff=29624 shadow_max_div=0.0664 total_ms=817
+--- swap 26/100 -> accd-v1
+[swapd   310.69 ms] phase HANDOFF: token 27 owns /dev/brake from cycle 30756; v2 stays warm as HOT STANDBY
+[swapd   816.75 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=30444..31261 from=v2 to=v1 handoff=30756 shadow_max_div=0.0612 total_ms=817
+--- swap 27/100 -> accd-v2
+[swapd   310.98 ms] phase HANDOFF: token 28 owns /dev/brake from cycle 31888; v1 stays warm as HOT STANDBY
+[swapd   816.99 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=31576..32393 from=v1 to=v2 handoff=31888 shadow_max_div=0.0675 total_ms=817
+--- swap 28/100 -> accd-v1
+[swapd   311.12 ms] phase HANDOFF: token 29 owns /dev/brake from cycle 33019; v2 stays warm as HOT STANDBY
+[swapd   817.16 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=32707..33524 from=v2 to=v1 handoff=33019 shadow_max_div=0.0719 total_ms=817
+--- swap 29/100 -> accd-v2
+[swapd   310.79 ms] phase HANDOFF: token 30 owns /dev/brake from cycle 34148; v1 stays warm as HOT STANDBY
+[swapd   816.81 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=33836..34653 from=v1 to=v2 handoff=34148 shadow_max_div=0.0604 total_ms=817
+--- swap 30/100 -> accd-v1
+[swapd   310.63 ms] phase HANDOFF: token 31 owns /dev/brake from cycle 35278; v2 stays warm as HOT STANDBY
+[swapd   816.66 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=34966..35783 from=v2 to=v1 handoff=35278 shadow_max_div=0.0614 total_ms=817
+--- swap 31/100 -> accd-v2
+[swapd   310.62 ms] phase HANDOFF: token 32 owns /dev/brake from cycle 36410; v1 stays warm as HOT STANDBY
+[swapd   816.66 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=36098..36915 from=v1 to=v2 handoff=36410 shadow_max_div=0.0705 total_ms=817
+--- swap 32/100 -> accd-v1
+[swapd   311.12 ms] phase HANDOFF: token 33 owns /dev/brake from cycle 37542; v2 stays warm as HOT STANDBY
+[swapd   817.14 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=37230..38047 from=v2 to=v1 handoff=37542 shadow_max_div=0.0603 total_ms=817
+--- swap 33/100 -> accd-v2
+[swapd   311.46 ms] phase HANDOFF: token 34 owns /dev/brake from cycle 38673; v1 stays warm as HOT STANDBY
+[swapd   817.50 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=38360..39178 from=v1 to=v2 handoff=38673 shadow_max_div=0.1668 total_ms=817
+--- swap 34/100 -> accd-v1
+[swapd   310.88 ms] phase HANDOFF: token 35 owns /dev/brake from cycle 39802; v2 stays warm as HOT STANDBY
+[swapd   816.93 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=39490..40307 from=v2 to=v1 handoff=39802 shadow_max_div=0.1270 total_ms=817
+--- swap 35/100 -> accd-v2
+[swapd   310.83 ms] phase HANDOFF: token 36 owns /dev/brake from cycle 40932; v1 stays warm as HOT STANDBY
+[swapd   816.86 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=40620..41437 from=v1 to=v2 handoff=40932 shadow_max_div=0.1108 total_ms=817
+--- swap 36/100 -> accd-v1
+[swapd   310.78 ms] phase HANDOFF: token 37 owns /dev/brake from cycle 42064; v2 stays warm as HOT STANDBY
+[swapd   816.82 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=41752..42569 from=v2 to=v1 handoff=42064 shadow_max_div=0.1053 total_ms=817
+--- swap 37/100 -> accd-v2
+[swapd   310.97 ms] phase HANDOFF: token 38 owns /dev/brake from cycle 43198; v1 stays warm as HOT STANDBY
+[swapd   816.99 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=42886..43703 from=v1 to=v2 handoff=43198 shadow_max_div=0.0709 total_ms=817
+--- swap 38/100 -> accd-v1
+[swapd   310.61 ms] phase HANDOFF: token 39 owns /dev/brake from cycle 44330; v2 stays warm as HOT STANDBY
+[swapd   816.61 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 816 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=44018..44835 from=v2 to=v1 handoff=44330 shadow_max_div=0.1164 total_ms=817
+--- swap 39/100 -> accd-v2
+[swapd   310.80 ms] phase HANDOFF: token 40 owns /dev/brake from cycle 45462; v1 stays warm as HOT STANDBY
+[swapd   816.84 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=45150..45967 from=v1 to=v2 handoff=45462 shadow_max_div=0.0853 total_ms=817
+--- swap 40/100 -> accd-v1
+[swapd   311.22 ms] phase HANDOFF: token 41 owns /dev/brake from cycle 46590; v2 stays warm as HOT STANDBY
+[swapd   817.26 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=46277..47095 from=v2 to=v1 handoff=46590 shadow_max_div=0.0700 total_ms=817
+--- swap 41/100 -> accd-v2
+[swapd   310.94 ms] phase HANDOFF: token 42 owns /dev/brake from cycle 47719; v1 stays warm as HOT STANDBY
+[swapd   816.99 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=47407..48224 from=v1 to=v2 handoff=47719 shadow_max_div=0.0737 total_ms=817
+--- swap 42/100 -> accd-v1
+[swapd   310.68 ms] phase HANDOFF: token 43 owns /dev/brake from cycle 48851; v2 stays warm as HOT STANDBY
+[swapd   816.72 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=48539..49356 from=v2 to=v1 handoff=48851 shadow_max_div=0.0818 total_ms=817
+--- swap 43/100 -> accd-v2
+[swapd   310.76 ms] phase HANDOFF: token 44 owns /dev/brake from cycle 49983; v1 stays warm as HOT STANDBY
+[swapd   816.81 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=49671..50488 from=v1 to=v2 handoff=49983 shadow_max_div=0.0817 total_ms=817
+--- swap 44/100 -> accd-v1
+[swapd   311.01 ms] phase HANDOFF: token 45 owns /dev/brake from cycle 51114; v2 stays warm as HOT STANDBY
+[swapd   817.04 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=50802..51619 from=v2 to=v1 handoff=51114 shadow_max_div=0.0652 total_ms=817
+--- swap 45/100 -> accd-v2
+[swapd   310.90 ms] phase HANDOFF: token 46 owns /dev/brake from cycle 52244; v1 stays warm as HOT STANDBY
+[swapd   816.94 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=51932..52749 from=v1 to=v2 handoff=52244 shadow_max_div=0.0700 total_ms=817
+--- swap 46/100 -> accd-v1
+[swapd   310.80 ms] phase HANDOFF: token 47 owns /dev/brake from cycle 53374; v2 stays warm as HOT STANDBY
+[swapd   816.86 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=53062..53879 from=v2 to=v1 handoff=53374 shadow_max_div=0.0676 total_ms=817
+--- swap 47/100 -> accd-v2
+[swapd   311.18 ms] phase HANDOFF: token 48 owns /dev/brake from cycle 54505; v1 stays warm as HOT STANDBY
+[swapd   817.22 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=54192..55010 from=v1 to=v2 handoff=54505 shadow_max_div=0.0806 total_ms=817
+--- swap 48/100 -> accd-v1
+[swapd   311.12 ms] phase HANDOFF: token 49 owns /dev/brake from cycle 55635; v2 stays warm as HOT STANDBY
+[swapd   817.19 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=55323..56140 from=v2 to=v1 handoff=55635 shadow_max_div=0.0627 total_ms=817
+--- swap 49/100 -> accd-v2
+[swapd   310.95 ms] phase HANDOFF: token 50 owns /dev/brake from cycle 56764; v1 stays warm as HOT STANDBY
+[swapd   817.00 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=56452..57269 from=v1 to=v2 handoff=56764 shadow_max_div=0.0658 total_ms=817
+--- swap 50/100 -> accd-v1
+[swapd   310.50 ms] phase HANDOFF: token 51 owns /dev/brake from cycle 57894; v2 stays warm as HOT STANDBY
+[swapd   816.53 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 816 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=57582..58399 from=v2 to=v1 handoff=57894 shadow_max_div=0.0670 total_ms=816
+--- swap 51/100 -> accd-v2
+[swapd   311.16 ms] phase HANDOFF: token 52 owns /dev/brake from cycle 59024; v1 stays warm as HOT STANDBY
+[swapd   817.23 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=58712..59529 from=v1 to=v2 handoff=59024 shadow_max_div=0.0588 total_ms=817
+--- swap 52/100 -> accd-v1
+[swapd   311.34 ms] phase HANDOFF: token 53 owns /dev/brake from cycle 60155; v2 stays warm as HOT STANDBY
+[swapd   817.38 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=59842..60660 from=v2 to=v1 handoff=60155 shadow_max_div=0.0632 total_ms=817
+--- swap 53/100 -> accd-v2
+[swapd   310.92 ms] phase HANDOFF: token 54 owns /dev/brake from cycle 61287; v1 stays warm as HOT STANDBY
+[swapd   816.98 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=60975..61792 from=v1 to=v2 handoff=61287 shadow_max_div=0.0773 total_ms=817
+--- swap 54/100 -> accd-v1
+[swapd   311.34 ms] phase HANDOFF: token 55 owns /dev/brake from cycle 62417; v2 stays warm as HOT STANDBY
+[swapd   817.37 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=62104..62922 from=v2 to=v1 handoff=62417 shadow_max_div=0.0588 total_ms=817
+--- swap 55/100 -> accd-v2
+[swapd   311.15 ms] phase HANDOFF: token 56 owns /dev/brake from cycle 63548; v1 stays warm as HOT STANDBY
+[swapd   817.19 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=63236..64053 from=v1 to=v2 handoff=63548 shadow_max_div=0.0693 total_ms=817
+--- swap 56/100 -> accd-v1
+[swapd   310.93 ms] phase HANDOFF: token 57 owns /dev/brake from cycle 64678; v2 stays warm as HOT STANDBY
+[swapd   816.98 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=64366..65183 from=v2 to=v1 handoff=64678 shadow_max_div=0.0656 total_ms=817
+--- swap 57/100 -> accd-v2
+[swapd   311.50 ms] phase HANDOFF: token 58 owns /dev/brake from cycle 65808; v1 stays warm as HOT STANDBY
+[swapd   817.53 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=65495..66313 from=v1 to=v2 handoff=65808 shadow_max_div=0.0588 total_ms=817
+--- swap 58/100 -> accd-v1
+[swapd   310.71 ms] phase HANDOFF: token 59 owns /dev/brake from cycle 66938; v2 stays warm as HOT STANDBY
+[swapd   816.75 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=66626..67443 from=v2 to=v1 handoff=66938 shadow_max_div=0.0674 total_ms=817
+--- swap 59/100 -> accd-v2
+[swapd   310.95 ms] phase HANDOFF: token 60 owns /dev/brake from cycle 68069; v1 stays warm as HOT STANDBY
+[swapd   816.97 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=67757..68574 from=v1 to=v2 handoff=68069 shadow_max_div=0.1353 total_ms=817
+--- swap 60/100 -> accd-v1
+[swapd   311.22 ms] phase HANDOFF: token 61 owns /dev/brake from cycle 69199; v2 stays warm as HOT STANDBY
+[swapd   817.27 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=68886..69704 from=v2 to=v1 handoff=69199 shadow_max_div=0.1513 total_ms=817
+--- swap 61/100 -> accd-v2
+[swapd   311.22 ms] phase HANDOFF: token 62 owns /dev/brake from cycle 70329; v1 stays warm as HOT STANDBY
+[swapd   817.26 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=70016..70834 from=v1 to=v2 handoff=70329 shadow_max_div=0.0984 total_ms=817
+--- swap 62/100 -> accd-v1
+[swapd   311.17 ms] phase HANDOFF: token 63 owns /dev/brake from cycle 71458; v2 stays warm as HOT STANDBY
+[swapd   817.21 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=71146..71963 from=v2 to=v1 handoff=71458 shadow_max_div=0.1388 total_ms=817
+--- swap 63/100 -> accd-v2
+[swapd   311.14 ms] phase HANDOFF: token 64 owns /dev/brake from cycle 72589; v1 stays warm as HOT STANDBY
+[swapd   817.21 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=72277..73094 from=v1 to=v2 handoff=72589 shadow_max_div=0.0805 total_ms=817
+--- swap 64/100 -> accd-v1
+[swapd   311.27 ms] phase HANDOFF: token 65 owns /dev/brake from cycle 73720; v2 stays warm as HOT STANDBY
+[swapd   817.32 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=73407..74225 from=v2 to=v1 handoff=73720 shadow_max_div=0.0628 total_ms=817
+--- swap 65/100 -> accd-v2
+[swapd   310.85 ms] phase HANDOFF: token 66 owns /dev/brake from cycle 74850; v1 stays warm as HOT STANDBY
+[swapd   816.91 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=74538..75355 from=v1 to=v2 handoff=74850 shadow_max_div=0.0890 total_ms=817
+--- swap 66/100 -> accd-v1
+[swapd   311.21 ms] phase HANDOFF: token 67 owns /dev/brake from cycle 75980; v2 stays warm as HOT STANDBY
+[swapd   817.25 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=75667..76485 from=v2 to=v1 handoff=75980 shadow_max_div=0.0794 total_ms=817
+--- swap 67/100 -> accd-v2
+[swapd   311.17 ms] phase HANDOFF: token 68 owns /dev/brake from cycle 77110; v1 stays warm as HOT STANDBY
+[swapd   817.20 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=76798..77615 from=v1 to=v2 handoff=77110 shadow_max_div=0.0728 total_ms=817
+--- swap 68/100 -> accd-v1
+[swapd   310.93 ms] phase HANDOFF: token 69 owns /dev/brake from cycle 78240; v2 stays warm as HOT STANDBY
+[swapd   816.97 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=77928..78745 from=v2 to=v1 handoff=78240 shadow_max_div=0.0870 total_ms=817
+--- swap 69/100 -> accd-v2
+[swapd   310.84 ms] phase HANDOFF: token 70 owns /dev/brake from cycle 79370; v1 stays warm as HOT STANDBY
+[swapd   816.88 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=79058..79875 from=v1 to=v2 handoff=79370 shadow_max_div=0.0800 total_ms=817
+--- swap 70/100 -> accd-v1
+[swapd   311.33 ms] phase HANDOFF: token 71 owns /dev/brake from cycle 80501; v2 stays warm as HOT STANDBY
+[swapd   817.38 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=80188..81006 from=v2 to=v1 handoff=80501 shadow_max_div=0.0955 total_ms=817
+--- swap 71/100 -> accd-v2
+[swapd   311.16 ms] phase HANDOFF: token 72 owns /dev/brake from cycle 81632; v1 stays warm as HOT STANDBY
+[swapd   817.20 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=81320..82137 from=v1 to=v2 handoff=81632 shadow_max_div=0.0779 total_ms=817
+--- swap 72/100 -> accd-v1
+[swapd   311.38 ms] phase HANDOFF: token 73 owns /dev/brake from cycle 82762; v2 stays warm as HOT STANDBY
+[swapd   817.40 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=82449..83267 from=v2 to=v1 handoff=82762 shadow_max_div=0.0686 total_ms=817
+--- swap 73/100 -> accd-v2
+[swapd   311.08 ms] phase HANDOFF: token 74 owns /dev/brake from cycle 83894; v1 stays warm as HOT STANDBY
+[swapd   817.12 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=83582..84399 from=v1 to=v2 handoff=83894 shadow_max_div=0.0615 total_ms=817
+--- swap 74/100 -> accd-v1
+[swapd   310.69 ms] phase HANDOFF: token 75 owns /dev/brake from cycle 85023; v2 stays warm as HOT STANDBY
+[swapd   816.75 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=84711..85528 from=v2 to=v1 handoff=85023 shadow_max_div=0.0705 total_ms=817
+--- swap 75/100 -> accd-v2
+[swapd   311.01 ms] phase HANDOFF: token 76 owns /dev/brake from cycle 86154; v1 stays warm as HOT STANDBY
+[swapd   817.05 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=85842..86659 from=v1 to=v2 handoff=86154 shadow_max_div=0.0634 total_ms=817
+--- swap 76/100 -> accd-v1
+[swapd   310.82 ms] phase HANDOFF: token 77 owns /dev/brake from cycle 87285; v2 stays warm as HOT STANDBY
+[swapd   816.87 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=86973..87790 from=v2 to=v1 handoff=87285 shadow_max_div=0.0585 total_ms=817
+--- swap 77/100 -> accd-v2
+[swapd   310.79 ms] phase HANDOFF: token 78 owns /dev/brake from cycle 88415; v1 stays warm as HOT STANDBY
+[swapd   816.84 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=88103..88920 from=v1 to=v2 handoff=88415 shadow_max_div=0.0697 total_ms=817
+--- swap 78/100 -> accd-v1
+[swapd   311.16 ms] phase HANDOFF: token 79 owns /dev/brake from cycle 89545; v2 stays warm as HOT STANDBY
+[swapd   817.20 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=89233..90050 from=v2 to=v1 handoff=89545 shadow_max_div=0.0695 total_ms=817
+--- swap 79/100 -> accd-v2
+[swapd   310.50 ms] phase HANDOFF: token 80 owns /dev/brake from cycle 90674; v1 stays warm as HOT STANDBY
+[swapd   816.55 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 816 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=90362..91179 from=v1 to=v2 handoff=90674 shadow_max_div=0.0998 total_ms=816
+--- swap 80/100 -> accd-v1
+[swapd   311.26 ms] phase HANDOFF: token 81 owns /dev/brake from cycle 91806; v2 stays warm as HOT STANDBY
+[swapd   817.31 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=91493..92311 from=v2 to=v1 handoff=91806 shadow_max_div=0.0623 total_ms=817
+--- swap 81/100 -> accd-v2
+[swapd   310.57 ms] phase HANDOFF: token 82 owns /dev/brake from cycle 92937; v1 stays warm as HOT STANDBY
+[swapd   816.62 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=92625..93442 from=v1 to=v2 handoff=92937 shadow_max_div=0.0861 total_ms=817
+--- swap 82/100 -> accd-v1
+[swapd   311.39 ms] phase HANDOFF: token 83 owns /dev/brake from cycle 94067; v2 stays warm as HOT STANDBY
+[swapd   817.42 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=93754..94572 from=v2 to=v1 handoff=94067 shadow_max_div=0.0639 total_ms=817
+--- swap 83/100 -> accd-v2
+[swapd   310.72 ms] phase HANDOFF: token 84 owns /dev/brake from cycle 95196; v1 stays warm as HOT STANDBY
+[swapd   816.74 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=94884..95701 from=v1 to=v2 handoff=95196 shadow_max_div=0.0719 total_ms=817
+--- swap 84/100 -> accd-v1
+[swapd   311.48 ms] phase HANDOFF: token 85 owns /dev/brake from cycle 96327; v2 stays warm as HOT STANDBY
+[swapd   817.50 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=96014..96832 from=v2 to=v1 handoff=96327 shadow_max_div=0.0645 total_ms=817
+--- swap 85/100 -> accd-v2
+[swapd   311.10 ms] phase HANDOFF: token 86 owns /dev/brake from cycle 97457; v1 stays warm as HOT STANDBY
+[swapd   817.15 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=97145..97962 from=v1 to=v2 handoff=97457 shadow_max_div=0.0716 total_ms=817
+--- swap 86/100 -> accd-v1
+[swapd   310.75 ms] phase HANDOFF: token 87 owns /dev/brake from cycle 98586; v2 stays warm as HOT STANDBY
+[swapd   816.78 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=98274..99091 from=v2 to=v1 handoff=98586 shadow_max_div=0.1629 total_ms=817
+--- swap 87/100 -> accd-v2
+[swapd   310.65 ms] phase HANDOFF: token 88 owns /dev/brake from cycle 99716; v1 stays warm as HOT STANDBY
+[swapd   816.68 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=99404..100221 from=v1 to=v2 handoff=99716 shadow_max_div=0.1046 total_ms=817
+--- swap 88/100 -> accd-v1
+[swapd   311.48 ms] phase HANDOFF: token 89 owns /dev/brake from cycle 100847; v2 stays warm as HOT STANDBY
+[swapd   817.52 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=100534..101352 from=v2 to=v1 handoff=100847 shadow_max_div=0.1007 total_ms=817
+--- swap 89/100 -> accd-v2
+[swapd   310.83 ms] phase HANDOFF: token 90 owns /dev/brake from cycle 101977; v1 stays warm as HOT STANDBY
+[swapd   816.87 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=101665..102482 from=v1 to=v2 handoff=101977 shadow_max_div=0.0841 total_ms=817
+--- swap 90/100 -> accd-v1
+[swapd   310.70 ms] phase HANDOFF: token 91 owns /dev/brake from cycle 103107; v2 stays warm as HOT STANDBY
+[swapd   816.72 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=102795..103612 from=v2 to=v1 handoff=103107 shadow_max_div=0.0573 total_ms=817
+--- swap 91/100 -> accd-v2
+[swapd   311.22 ms] phase HANDOFF: token 92 owns /dev/brake from cycle 104238; v1 stays warm as HOT STANDBY
+[swapd   817.26 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=103925..104743 from=v1 to=v2 handoff=104238 shadow_max_div=0.1069 total_ms=817
+--- swap 92/100 -> accd-v1
+[swapd   311.14 ms] phase HANDOFF: token 93 owns /dev/brake from cycle 105369; v2 stays warm as HOT STANDBY
+[swapd   817.19 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=105057..105874 from=v2 to=v1 handoff=105369 shadow_max_div=0.1058 total_ms=817
+--- swap 93/100 -> accd-v2
+[swapd   311.14 ms] phase HANDOFF: token 94 owns /dev/brake from cycle 106499; v1 stays warm as HOT STANDBY
+[swapd   817.17 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=106187..107004 from=v1 to=v2 handoff=106499 shadow_max_div=0.0858 total_ms=817
+--- swap 94/100 -> accd-v1
+[swapd   310.57 ms] phase HANDOFF: token 95 owns /dev/brake from cycle 107628; v2 stays warm as HOT STANDBY
+[swapd   816.62 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=107316..108133 from=v2 to=v1 handoff=107628 shadow_max_div=0.0782 total_ms=817
+--- swap 95/100 -> accd-v2
+[swapd   310.79 ms] phase HANDOFF: token 96 owns /dev/brake from cycle 108758; v1 stays warm as HOT STANDBY
+[swapd   816.83 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=108446..109263 from=v1 to=v2 handoff=108758 shadow_max_div=0.0760 total_ms=817
+--- swap 96/100 -> accd-v1
+[swapd   311.02 ms] phase HANDOFF: token 97 owns /dev/brake from cycle 109888; v2 stays warm as HOT STANDBY
+[swapd   817.05 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=109576..110393 from=v2 to=v1 handoff=109888 shadow_max_div=0.0670 total_ms=817
+--- swap 97/100 -> accd-v2
+[swapd   311.43 ms] phase HANDOFF: token 98 owns /dev/brake from cycle 111019; v1 stays warm as HOT STANDBY
+[swapd   817.46 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=110706..111524 from=v1 to=v2 handoff=111019 shadow_max_div=0.0777 total_ms=817
+--- swap 98/100 -> accd-v1
+[swapd   311.04 ms] phase HANDOFF: token 99 owns /dev/brake from cycle 112148; v2 stays warm as HOT STANDBY
+[swapd   817.09 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=111836..112653 from=v2 to=v1 handoff=112148 shadow_max_div=0.0534 total_ms=817
+--- swap 99/100 -> accd-v2
+[swapd  1236.54 ms] phase HANDOFF: token 100 owns /dev/brake from cycle 114209; v1 stays warm as HOT STANDBY
+[swapd  1742.59 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 1742 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=112971..114714 from=v1 to=v2 handoff=114209 shadow_max_div=0.0714 total_ms=1742
+--- swap 100/100 -> accd-v1
+[swapd   310.76 ms] phase HANDOFF: token 101 owns /dev/brake from cycle 115339; v2 stays warm as HOT STANDBY
+[swapd   816.78 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=115027..115844 from=v2 to=v1 handoff=115339 shadow_max_div=0.0600 total_ms=817
+--- swap while the lead car brakes hard -> accd-v2
+[swapd 12044.40 ms] cycle 128201: simulated time 8.201 s into the 30 s traffic pattern
+[swapd   311.52 ms] phase HANDOFF: token 102 owns /dev/brake from cycle 128518; v1 stays warm as HOT STANDBY
+[swapd   817.54 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=128205..129023 from=v1 to=v2 handoff=128518 shadow_max_div=0.1607 total_ms=817
+[actuator] SUMMARY cycles=130924 missed=0 fallback=0 late=0 dup=0 rejected=0 envelope=0 handoffs=102 faults=0 skipped_periods=0 active_lat_mean_us=12.0 active_lat_max_us=100.7 release_jitter_max_us=480.9
+=== C: 10 updates to the faulty v3 (overrun), 1 with NaN: automatic rollback ===
+[swapd     3.32 ms] /system/bin/accd-v1 pid 6746137 owns /dev/brake (token 1) from cycle 105
+--- bad update 1/10 (overrun bug)
+[swapd     0.13 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 2118
+[swapd     3.89 ms] phase SPAWN  : pid 6783002 registered as SHADOW, token 2, v3, after 3.76 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   509.91 ms] phase SHADOW : 507 cycles compared in 506 ms, max |v3 - v1| = 0.063 m/s^2 (tol 0.30), 0 over
+[swapd   509.94 ms] phase HANDOFF: token 2 owns /dev/brake from cycle 2629; v1 stays warm as HOT STANDBY
+[swapd  1511.89 ms] phase PROBATION: FAULT at cycle 3629: v3 missed/late command (overrun)
+[swapd  1511.92 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 3631 (2 cycles after the fault)
+[swapd  1519.90 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=2118..3638 from=v1 to=v3 handoff=2629 fault_cycle=3629 rollback_cycle=3631
+--- bad update 2/10 (overrun bug)
+[swapd     0.15 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 4649
+[swapd     3.13 ms] phase SPAWN  : pid 6823963 registered as SHADOW, token 3, v3, after 2.98 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   509.14 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.068 m/s^2 (tol 0.30), 0 over
+[swapd   509.17 ms] phase HANDOFF: token 3 owns /dev/brake from cycle 5159; v1 stays warm as HOT STANDBY
+[swapd  1511.13 ms] phase PROBATION: FAULT at cycle 6159: v3 missed/late command (overrun)
+[swapd  1511.15 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 6161 (2 cycles after the fault)
+[swapd  1519.14 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=4649..6168 from=v1 to=v3 handoff=5159 fault_cycle=6159 rollback_cycle=6161
+--- bad update 3/10 (overrun bug)
+[swapd     0.12 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 7185
+[swapd     3.30 ms] phase SPAWN  : pid 6864923 registered as SHADOW, token 4, v3, after 3.17 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   509.28 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.069 m/s^2 (tol 0.30), 0 over
+[swapd   509.32 ms] phase HANDOFF: token 4 owns /dev/brake from cycle 7696; v1 stays warm as HOT STANDBY
+[swapd  1511.26 ms] phase PROBATION: FAULT at cycle 8696: v3 missed/late command (overrun)
+[swapd  1511.28 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 8698 (2 cycles after the fault)
+[swapd  1524.25 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=7185..8710 from=v1 to=v3 handoff=7696 fault_cycle=8696 rollback_cycle=8698
+--- bad update 4/10 (overrun bug)
+[swapd     0.10 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 9721
+[swapd     3.27 ms] phase SPAWN  : pid 6905882 registered as SHADOW, token 5, v3, after 3.17 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   509.29 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.108 m/s^2 (tol 0.30), 0 over
+[swapd   509.32 ms] phase HANDOFF: token 5 owns /dev/brake from cycle 10232; v1 stays warm as HOT STANDBY
+[swapd  1511.27 ms] phase PROBATION: FAULT at cycle 11232: v3 missed/late command (overrun)
+[swapd  1511.29 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 11234 (2 cycles after the fault)
+[swapd  1519.26 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=9721..11241 from=v1 to=v3 handoff=10232 fault_cycle=11232 rollback_cycle=11234
+--- bad update 5/10 (overrun bug)
+[swapd     0.10 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 12251
+[swapd     3.29 ms] phase SPAWN  : pid 6946842 registered as SHADOW, token 6, v3, after 3.19 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   509.31 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.068 m/s^2 (tol 0.30), 0 over
+[swapd   509.33 ms] phase HANDOFF: token 6 owns /dev/brake from cycle 12762; v1 stays warm as HOT STANDBY
+[swapd  1511.29 ms] phase PROBATION: FAULT at cycle 13762: v3 missed/late command (overrun)
+[swapd  1511.31 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 13764 (2 cycles after the fault)
+[swapd  1519.29 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=12251..13770 from=v1 to=v3 handoff=12762 fault_cycle=13762 rollback_cycle=13764
+--- bad update 6/10 (overrun bug)
+[swapd     0.10 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 14782
+[swapd     2.94 ms] phase SPAWN  : pid 6987802 registered as SHADOW, token 7, v3, after 2.84 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   508.95 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.105 m/s^2 (tol 0.30), 0 over
+[swapd   508.97 ms] phase HANDOFF: token 7 owns /dev/brake from cycle 15292; v1 stays warm as HOT STANDBY
+[swapd  1510.93 ms] phase PROBATION: FAULT at cycle 16292: v3 missed/late command (overrun)
+[swapd  1510.96 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 16294 (2 cycles after the fault)
+[swapd  1518.95 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=14782..16301 from=v1 to=v3 handoff=15292 fault_cycle=16292 rollback_cycle=16294
+--- bad update 7/10 (overrun bug)
+[swapd     0.10 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 17312
+[swapd     2.76 ms] phase SPAWN  : pid 7028762 registered as SHADOW, token 8, v3, after 2.66 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   508.78 ms] phase SHADOW : 507 cycles compared in 506 ms, max |v3 - v1| = 0.073 m/s^2 (tol 0.30), 0 over
+[swapd   508.81 ms] phase HANDOFF: token 8 owns /dev/brake from cycle 17822; v1 stays warm as HOT STANDBY
+[swapd  1510.77 ms] phase PROBATION: FAULT at cycle 18822: v3 missed/late command (overrun)
+[swapd  1510.79 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 18824 (2 cycles after the fault)
+[swapd  1518.75 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=17312..18830 from=v1 to=v3 handoff=17822 fault_cycle=18822 rollback_cycle=18824
+--- bad update 8/10 (overrun bug)
+[swapd     0.12 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 19842
+[swapd     3.04 ms] phase SPAWN  : pid 7069722 registered as SHADOW, token 9, v3, after 2.92 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   509.06 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.097 m/s^2 (tol 0.30), 0 over
+[swapd   509.09 ms] phase HANDOFF: token 9 owns /dev/brake from cycle 20352; v1 stays warm as HOT STANDBY
+[swapd  1511.05 ms] phase PROBATION: FAULT at cycle 21352: v3 missed/late command (overrun)
+[swapd  1511.07 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 21354 (2 cycles after the fault)
+[swapd  1519.04 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=19842..21360 from=v1 to=v3 handoff=20352 fault_cycle=21352 rollback_cycle=21354
+--- bad update 9/10 (overrun bug)
+[swapd     0.11 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 22373
+[swapd     2.69 ms] phase SPAWN  : pid 7110682 registered as SHADOW, token 10, v3, after 2.58 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   508.68 ms] phase SHADOW : 506 cycles compared in 506 ms, max |v3 - v1| = 0.067 m/s^2 (tol 0.30), 0 over
+[swapd   508.71 ms] phase HANDOFF: token 10 owns /dev/brake from cycle 22883; v1 stays warm as HOT STANDBY
+[swapd  1510.65 ms] phase PROBATION: FAULT at cycle 23883: v3 missed/late command (overrun)
+[swapd  1510.68 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 23885 (2 cycles after the fault)
+[swapd  1520.65 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=22373..23893 from=v1 to=v3 handoff=22883 fault_cycle=23883 rollback_cycle=23885
+--- bad update 10/10 (overrun bug)
+[swapd     0.10 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 24903
+[swapd     3.23 ms] phase SPAWN  : pid 7151642 registered as SHADOW, token 11, v3, after 3.12 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   509.24 ms] phase SHADOW : 507 cycles compared in 506 ms, max |v3 - v1| = 0.075 m/s^2 (tol 0.30), 0 over
+[swapd   509.27 ms] phase HANDOFF: token 11 owns /dev/brake from cycle 25414; v1 stays warm as HOT STANDBY
+[swapd  1511.22 ms] phase PROBATION: FAULT at cycle 26414: v3 missed/late command (overrun)
+[swapd  1511.24 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 26416 (2 cycles after the fault)
+[swapd  1519.22 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=24903..26423 from=v1 to=v3 handoff=25414 fault_cycle=26414 rollback_cycle=26416
+--- bad update (NaN bug)
+[swapd     0.11 ms] UPDATE v1 (pid 6746137, token 1) -> /system/ota/accd-v3bad, cycle 27432
+[swapd     3.33 ms] phase SPAWN  : pid 7192602 registered as SHADOW, token 12, v3, after 3.22 ms (state snapshot via MsgSend to accd_6746137)
+[swapd   509.34 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.066 m/s^2 (tol 0.30), 0 over
+[swapd   509.37 ms] phase HANDOFF: token 12 owns /dev/brake from cycle 27943; v1 stays warm as HOT STANDBY
+[swapd  1510.34 ms] phase PROBATION: FAULT at cycle 28943: v3 NaN / out of envelope
+[swapd  1510.36 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 28944 (1 cycles after the fault)
+[swapd  1518.32 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=1 late_delta=0 cycles=27432..28951 from=v1 to=v3 handoff=27943 fault_cycle=28943 rollback_cycle=28944
+[actuator] SUMMARY cycles=30852 missed=0 fallback=21 late=10 dup=0 rejected=0 envelope=1 handoffs=23 faults=11 skipped_periods=0 active_lat_mean_us=12.6 active_lat_max_us=354.3 release_jitter_max_us=94.9
+=== D: 10 naive stop-and-restart updates (v1 <-> v2) under load ===
+[swapd     3.26 ms] /system/bin/accd-v1 pid 7282713 owns /dev/brake (token 1) from cycle 106
+--- naive 1/10 -> accd-v2
+RESULT kind=naive outcome=restarted missed_delta=7 fallback_delta=0 late_delta=0 cycles=2120..2136 gap_ms=15.55 from=v1
+--- naive 2/10 -> accd-v1
+RESULT kind=naive outcome=restarted missed_delta=6 fallback_delta=0 late_delta=0 cycles=3650..3665 gap_ms=14.98 from=v2
+--- naive 3/10 -> accd-v2
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=5178..5187 gap_ms=8.70 from=v1
+--- naive 4/10 -> accd-v1
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=6696..6706 gap_ms=9.31 from=v2
+--- naive 5/10 -> accd-v2
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=8225..8234 gap_ms=8.77 from=v1
+--- naive 6/10 -> accd-v1
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=9743..9753 gap_ms=9.39 from=v2
+--- naive 7/10 -> accd-v2
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=11272..11280 gap_ms=8.69 from=v1
+--- naive 8/10 -> accd-v1
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=12790..12800 gap_ms=9.25 from=v2
+--- naive 9/10 -> accd-v2
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=14319..14327 gap_ms=8.52 from=v1
+--- naive 10/10 -> accd-v1
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=15837..15847 gap_ms=9.31 from=v2
+--- naive restart while the lead car brakes hard -> accd-v2
+[swapd 21135.53 ms] cycle 38501: simulated time 8.501 s into the 30 s traffic pattern
+RESULT kind=naive outcome=restarted missed_delta=2 fallback_delta=0 late_delta=0 cycles=38508..38518 gap_ms=9.88 from=v1
+[actuator] SUMMARY cycles=40417 missed=31 fallback=0 late=0 dup=0 rejected=0 envelope=0 handoffs=12 faults=13 skipped_periods=0 active_lat_mean_us=9.7 active_lat_max_us=295.7 release_jitter_max_us=597.6

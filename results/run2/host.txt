@@ -1,0 +1,40 @@
+## before 2026-12-13T03:08:20+00:00
+ 03:08:20 up 2 days,  2:41,  3 users,  load average: 16.74, 22.31, 25.84
+QEMU containers:
+  ota-qemu cpuset=1-2
+  ruckig-qemu cpuset=9-10
+  qnx-qemu cpuset=3-8,11
+  CPU usr+sys=0 guest=%guest idle=%idle
+  all usr+sys=26.43 guest=71.77 idle=1.04
+  0 usr+sys=93.4 guest=0.00 idle=4.57
+  1 usr+sys=94.5 guest=0.00 idle=2.50
+  2 usr+sys=91.87 guest=0.00 idle=5.58
+  3 usr+sys=7.04 guest=92.96 idle=0.00
+  4 usr+sys=12.44 guest=87.06 idle=0.00
+  5 usr+sys=0.5 guest=99.50 idle=0.00
+  6 usr+sys=7.96 guest=91.54 idle=0.00
+  7 usr+sys=2 guest=98.00 idle=0.00
+  8 usr+sys=5.48 guest=94.03 idle=0.00
+  9 usr+sys=4 guest=96.00 idle=0.00
+  10 usr+sys=0 guest=100.00 idle=0.00
+  11 usr+sys=0 guest=100.00 idle=0.00
+## after 2026-12-13T03:12:57+00:00
+ 03:12:57 up 2 days,  2:45,  5 users,  load average: 21.44, 21.58, 24.57
+QEMU containers:
+  ota-qemu cpuset=1-2
+  ruckig-qemu cpuset=9-10
+  qnx-qemu cpuset=3-8,11
+  CPU usr+sys=0 guest=%guest idle=%idle
+  all usr+sys=29.29 guest=69.50 idle=0.42
+  0 usr+sys=96.98 guest=0.00 idle=0.00
+  1 usr+sys=92.54 guest=0.50 idle=3.48
+  2 usr+sys=96 guest=0.50 idle=1.50
+  3 usr+sys=3.52 guest=96.48 idle=0.00
+  4 usr+sys=16 guest=84.00 idle=0.00
+  5 usr+sys=12.06 guest=87.94 idle=0.00
+  6 usr+sys=2.5 guest=97.50 idle=0.00
+  7 usr+sys=14.43 guest=85.07 idle=0.00
+  8 usr+sys=12 guest=88.00 idle=0.00
+  9 usr+sys=5.5 guest=94.50 idle=0.00
+  10 usr+sys=0 guest=100.00 idle=0.00
+  11 usr+sys=0.5 guest=99.50 idle=0.00
