@@ -74,7 +74,7 @@ def main() -> int:
     ap.add_argument("cast")
     ap.add_argument("out")
     ap.add_argument("--cols", type=int, default=0)
-    ap.add_argument("--caption", default="Recorded Dec 10, 2026 on an Ubuntu x86_64 host (gputy). Not QNX.")
+    ap.add_argument("--caption", default="Recorded Dec 10, 2026 on an Ubuntu x86_64 host. Not QNX.")
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--banner", default=LABEL, help="banner text (the stand-in label by default)")
     ap.add_argument("--banner-sub", default="same code, Linux back end · QNX footage pending SDP install")

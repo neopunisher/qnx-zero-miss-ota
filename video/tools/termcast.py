@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """termcast.py - record a scripted terminal demo as an asciinema v2 .cast file.
 
-Standard library only, so it runs on gputy (Linux) and on the Mac.
+Standard library only, so it runs on Linux and macOS.
 
 A scenario is a JSON list of steps:
   {"run": "cmd"}               type the command at the prompt, run it in a pty, record output
