@@ -1,0 +1,9 @@
+# QEMU/KVM runner for the QNX 8.0 guest on a host without qemu or sudo.
+# Build:  docker build -t cartertech/qnx-qemu -f docker/Dockerfile.qemu docker
+FROM ubuntu:24.04
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      qemu-system-x86 qemu-utils openssh-client ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /work
+ENTRYPOINT ["qemu-system-x86_64"]

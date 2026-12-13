@@ -1,0 +1,4 @@
+#!/bin/sh
+# qssh - ssh into the ota-qemu guest (root, key from make-image.sh)
+exec ssh -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+  -p "${SSH_PORT:-2227}" root@127.0.0.1 "$@"

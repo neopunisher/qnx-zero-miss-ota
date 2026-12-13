@@ -1,0 +1,11 @@
+# mkqnx6fsimg buildfile lines appended to the QNX system partition (/system).
+# @ROOT@ is substituted by image-cfg/make-image.sh.
+# The installed system: the actuator, the first controller version, the update supervisor.
+[uid=0 gid=0 perms=0755] bin/actuator=@ROOT@/target/build/x86_64/actuator
+[uid=0 gid=0 perms=0755] bin/accd-v1=@ROOT@/target/build/x86_64/accd-v1
+[uid=0 gid=0 perms=0755] bin/swapd=@ROOT@/target/build/x86_64/swapd
+[uid=0 gid=0 perms=0755] bin/loadgen=@ROOT@/target/build/x86_64/loadgen
+[uid=0 gid=0 perms=0755] bin/ota-demo=@ROOT@/target/demo.sh
+# "Downloaded" update packages: a good one and a bad one.
+[uid=0 gid=0 perms=0755] ota/accd-v2=@ROOT@/target/build/x86_64/accd-v2
+[uid=0 gid=0 perms=0755] ota/accd-v3bad=@ROOT@/target/build/x86_64/accd-v3bad
