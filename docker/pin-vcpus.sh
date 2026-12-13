@@ -34,7 +34,13 @@ for t in /proc/$P/task/*; do
     "CPU "*"/KVM") k=${name#CPU }; k=${k%/KVM}; taskset -pc "$((F + k - 1))" "$tid" >/dev/null ;;
     *) taskset -pc "$REST" "$tid" >/dev/null ;;
   esac
-  case "$name" in "CPU "*"/KVM") [ "$RTP" -gt 0 ] && chrt -f -p "$RTP" "$tid" ;; esac
+  # with RT: QEMU's main loop / I/O threads hold the big QEMU lock that a vCPU
+  # needs on every device exit, so they get SCHED_FIFO too (one ABOVE the vCPUs: at
+  # the same or lower priority on a shared core a busy vCPU starves the lock holder
+  # and the guest hangs, which we hit)
+  if [ "$RTP" -gt 0 ]; then
+    case "$name" in "CPU "*"/KVM") chrt -f -p "$RTP" "$tid" ;; *) chrt -f -p "$((RTP + 1))" "$tid" ;; esac
+  fi
 done
 echo "pinned (host SCHED_FIFO ${RTP}): vCPU0 -> host cpu$RT (nice -20), vCPU1-$((N - 1)) -> host $REST, other QEMU threads -> $REST"
 IN

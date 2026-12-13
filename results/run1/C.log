@@ -1,0 +1,99 @@
+[actuator] /dev/brake up: 1 kHz, tick prio 63, divergence tolerance 0.30 m/s^2, envelope [-8, 3]
+[loadgen] 2 spinning threads (50% duty) + 1 I/O thread at SCHED_FIFO 10
+[actuator] cycle 103: registered pid 3923993 v1 token 1 (claims ownership)
+[accd v1 pid 3923993] token 1, cold start at cycle 103, claiming the actuator
+[actuator] cycle 104: owner token 0 (v0) -> 1 (v1)
+[swapd     3.40 ms] /system/bin/accd-v1 pid 3923993 owns /dev/brake (token 1) from cycle 106
+--- bad update 1/5 (overrun bug)
+[swapd     0.10 ms] UPDATE v1 (pid 3923993, token 1) -> /system/ota/accd-v3bad, cycle 2109
+[actuator] cycle 2111: registered pid 3960858 v3 token 2 (shadow)
+[accd v1 pid 3923993] snapshot at cycle 2111 given to pid 3960858
+[accd v3 pid 3960858] token 2, joined accd_3923993: state schema 1 (v1) at cycle 2111 imported as schema 2 in 20 us
+[swapd     4.19 ms] phase SPAWN  : pid 3960858 registered as SHADOW, token 2, v3, after 4.09 ms (state snapshot via MsgSend to accd_3923993)
+[swapd   510.19 ms] phase SHADOW : 507 cycles compared in 506 ms, max |v3 - v1| = 0.067 m/s^2 (tol 0.30), 0 over
+[swapd   510.22 ms] phase HANDOFF: token 2 owns /dev/brake from cycle 2621; v1 stays warm as HOT STANDBY
+[actuator] cycle 2621: owner token 1 (v1) -> 2 (v3)
+[actuator] cycle 3623: owner token 2 (v3) -> 1 (v1)
+[actuator] cycle 3624: controller token 2 pid 3960858 v3 removed (retired)
+[swapd  1512.18 ms] phase PROBATION: FAULT at cycle 3621: v3 missed/late command (overrun)
+[swapd  1512.20 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 3623 (2 cycles after the fault)
+[swapd  1520.18 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 1
+RESULT kind=update outcome=rolled_back missed_delta=1 fallback_delta=1 late_delta=2 cycles=2109..3630 from=v1 to=v3 handoff=2621 fault_cycle=3621 rollback_cycle=3623
+--- bad update 2/5 (overrun bug)
+[swapd     0.12 ms] UPDATE v1 (pid 3923993, token 1) -> /system/ota/accd-v3bad, cycle 4640
+[actuator] cycle 4640: registered pid 4001818 v3 token 3 (shadow)
+[accd v1 pid 3923993] snapshot at cycle 4640 given to pid 4001818
+[accd v3 pid 4001818] token 3, joined accd_3923993: state schema 1 (v1) at cycle 4640 imported as schema 2 in 18 us
+[swapd     2.91 ms] phase SPAWN  : pid 4001818 registered as SHADOW, token 3, v3, after 2.79 ms (state snapshot via MsgSend to accd_3923993)
+[swapd   508.92 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.068 m/s^2 (tol 0.30), 0 over
+[swapd   508.95 ms] phase HANDOFF: token 3 owns /dev/brake from cycle 5150; v1 stays warm as HOT STANDBY
+[actuator] cycle 5150: owner token 1 (v1) -> 3 (v3)
+[actuator] cycle 6152: owner token 3 (v3) -> 1 (v1)
+[actuator] cycle 6153: controller token 3 pid 4001818 v3 removed (retired)
+[swapd  1510.90 ms] phase PROBATION: FAULT at cycle 6150: v3 missed/late command (overrun)
+[swapd  1510.93 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 6152 (2 cycles after the fault)
+[swapd  1518.91 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 1
+RESULT kind=update outcome=rolled_back missed_delta=1 fallback_delta=1 late_delta=2 cycles=4640..6159 from=v1 to=v3 handoff=5150 fault_cycle=6150 rollback_cycle=6152
+--- bad update 3/5 (overrun bug)
+[actuator] cycle 7169: registered pid 4042778 v3 token 4 (shadow)
+[accd v1 pid 3923993] snapshot at cycle 7169 given to pid 4042778
+[accd v3 pid 4042778] token 4, joined accd_3923993: state schema 1 (v1) at cycle 7169 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 3923993, token 1) -> /system/ota/accd-v3bad, cycle 7169
+[swapd     2.81 ms] phase SPAWN  : pid 4042778 registered as SHADOW, token 4, v3, after 2.71 ms (state snapshot via MsgSend to accd_3923993)
+[swapd   508.80 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.069 m/s^2 (tol 0.30), 0 over
+[swapd   508.83 ms] phase HANDOFF: token 4 owns /dev/brake from cycle 7679; v1 stays warm as HOT STANDBY
+[actuator] cycle 7679: owner token 1 (v1) -> 4 (v3)
+[actuator] cycle 8681: owner token 4 (v3) -> 1 (v1)
+[actuator] cycle 8682: controller token 4 pid 4042778 v3 removed (retired)
+[swapd  1510.80 ms] phase PROBATION: FAULT at cycle 8679: v3 missed/late command (overrun)
+[swapd  1510.82 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 8681 (2 cycles after the fault)
+[swapd  1518.78 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=7169..8688 from=v1 to=v3 handoff=7679 fault_cycle=8679 rollback_cycle=8681
+--- bad update 4/5 (overrun bug)
+[actuator] cycle 9697: registered pid 4083738 v3 token 5 (shadow)
+[accd v1 pid 3923993] snapshot at cycle 9697 given to pid 4083738
+[accd v3 pid 4083738] token 5, joined accd_3923993: state schema 1 (v1) at cycle 9697 imported as schema 2 in 19 us
+[swapd     0.12 ms] UPDATE v1 (pid 3923993, token 1) -> /system/ota/accd-v3bad, cycle 9697
+[swapd     3.11 ms] phase SPAWN  : pid 4083738 registered as SHADOW, token 5, v3, after 2.99 ms (state snapshot via MsgSend to accd_3923993)
+[swapd   509.14 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.108 m/s^2 (tol 0.30), 0 over
+[swapd   509.17 ms] phase HANDOFF: token 5 owns /dev/brake from cycle 10207; v1 stays warm as HOT STANDBY
+[actuator] cycle 10207: owner token 1 (v1) -> 5 (v3)
+[actuator] cycle 11209: owner token 5 (v3) -> 1 (v1)
+[actuator] cycle 11210: controller token 5 pid 4083738 v3 removed (retired)
+[swapd  1511.10 ms] phase PROBATION: FAULT at cycle 11207: v3 missed/late command (overrun)
+[swapd  1511.13 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 11209 (2 cycles after the fault)
+[swapd  1521.27 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=9697..11218 from=v1 to=v3 handoff=10207 fault_cycle=11207 rollback_cycle=11209
+--- bad update 5/5 (overrun bug)
+[actuator] cycle 12197: registered pid 4124698 v3 token 6 (shadow)
+[accd v1 pid 3923993] snapshot at cycle 12197 given to pid 4124698
+[accd v3 pid 4124698] token 6, joined accd_3923993: state schema 1 (v1) at cycle 12197 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 3923993, token 1) -> /system/ota/accd-v3bad, cycle 12197
+[swapd     2.81 ms] phase SPAWN  : pid 4124698 registered as SHADOW, token 6, v3, after 2.71 ms (state snapshot via MsgSend to accd_3923993)
+[swapd   508.80 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.086 m/s^2 (tol 0.30), 0 over
+[swapd   508.83 ms] phase HANDOFF: token 6 owns /dev/brake from cycle 12707; v1 stays warm as HOT STANDBY
+[actuator] cycle 12707: owner token 1 (v1) -> 6 (v3)
+[actuator] cycle 13709: owner token 6 (v3) -> 1 (v1)
+[actuator] cycle 13710: controller token 6 pid 4124698 v3 removed (retired)
+[swapd  1510.79 ms] phase PROBATION: FAULT at cycle 13707: v3 missed/late command (overrun)
+[swapd  1510.82 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 13709 (2 cycles after the fault)
+[swapd  1518.79 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=2 late_delta=1 cycles=12197..13716 from=v1 to=v3 handoff=12707 fault_cycle=13707 rollback_cycle=13709
+--- bad update (NaN bug)
+[actuator] cycle 14726: registered pid 4165658 v3 token 7 (shadow)
+[accd v1 pid 3923993] snapshot at cycle 14726 given to pid 4165658
+[accd v3 pid 4165658] token 7, joined accd_3923993: state schema 1 (v1) at cycle 14726 imported as schema 2 in 20 us
+[swapd     0.12 ms] UPDATE v1 (pid 3923993, token 1) -> /system/ota/accd-v3bad, cycle 14726
+[swapd     3.09 ms] phase SPAWN  : pid 4165658 registered as SHADOW, token 7, v3, after 2.96 ms (state snapshot via MsgSend to accd_3923993)
+[swapd   509.09 ms] phase SHADOW : 508 cycles compared in 506 ms, max |v3 - v1| = 0.110 m/s^2 (tol 0.30), 0 over
+[swapd   509.12 ms] phase HANDOFF: token 7 owns /dev/brake from cycle 15236; v1 stays warm as HOT STANDBY
+[actuator] cycle 15236: owner token 1 (v1) -> 7 (v3)
+[swapd  1510.11 ms] phase PROBATION: FAULT at cycle 16236: v3 NaN / out of envelope
+[swapd  1510.14 ms] phase ROLLBACK: token 1 (v1) owns /dev/brake again from cycle 16237 (1 cycles after the fault)
+[actuator] cycle 16237: owner token 7 (v3) -> 1 (v1)
+[actuator] cycle 16238: controller token 7 pid 4165658 v3 removed (retired)
+[swapd  1518.07 ms] v3 retired and killed; v1 never stopped. missed cycles during the whole update: 0
+RESULT kind=update outcome=rolled_back missed_delta=0 fallback_delta=1 late_delta=0 cycles=14726..16243 from=v1 to=v3 handoff=15236 fault_cycle=16236 rollback_cycle=16237
+[actuator] SUMMARY cycles=18143 missed=11 fallback=9 late=16 dup=0 rejected=0 envelope=1 handoffs=13 faults=8 skipped_periods=36 active_lat_mean_us=10.8 active_lat_max_us=297.7 release_jitter_max_us=11943.1
+[actuator] wrote /data/ota/run1/C.csv (18143 cycles) and /data/ota/run1/C.csv.marks
+[accd v1 pid 3923993] actuator stopped

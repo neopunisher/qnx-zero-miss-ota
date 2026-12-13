@@ -40,6 +40,7 @@
 
 #include "ota_proto.h"
 #include "accd_law.h"
+#include "dlog.h"
 
 #ifndef ACCD_VERSION
 #define ACCD_VERSION 1
@@ -179,6 +180,7 @@ int main(int argc, char **argv)
     if (err != EOK) { fprintf(stderr, "[%s] register: %s\n", tag, strerror(err)); return 1; }
     token = reg.token;
     last_cycle = reg.cycle;
+    dlog_start("", NULL);       /* from here on nothing in the loop touches the disk */
 
     if (join) {
         /* ask the running version for its state; it replies between two cycles */
@@ -193,14 +195,13 @@ int main(int argc, char **argv)
         }
         name_close(coid);
         import_state(&s);
-        printf("[%s] token %u, joined %s: state schema %u (v%u) at cycle %llu imported as schema %u in %.0f us\n",
+        dlog("[%s] token %u, joined %s: state schema %u (v%u) at cycle %llu imported as schema %u in %.0f us",
                tag, token, join, s.schema, s.version, (unsigned long long)s.last_cycle, STATE_SCHEMA,
                (double)(ClockCycles() - t0) * 1e6 / (double)cps);
     } else {
-        printf("[%s] token %u, cold start at cycle %llu%s\n", tag, token, (unsigned long long)reg.cycle,
+        dlog("[%s] token %u, cold start at cycle %llu%s", tag, token, (unsigned long long)reg.cycle,
                claim ? ", claiming the actuator" : "");
     }
-    fflush(stdout);
 
     union {
         struct _pulse pulse;
@@ -219,7 +220,7 @@ int main(int argc, char **argv)
             if (errno == ETIMEDOUT) {
                 quiet_ms += 20;
                 if (quiet_ms >= 2000) {
-                    printf("[%s] no release pulse for 2 s, exiting\n", tag);
+                    dlog("[%s] no release pulse for 2 s, exiting", tag);
                     break;
                 }
                 continue;
@@ -235,7 +236,7 @@ int main(int argc, char **argv)
                 quiet_ms = 0;
                 on_tick((uint32_t)msg.pulse.value.sival_int, code == PC_TICK_ACTIVE);
             } else if (code == PC_STOP) {
-                printf("[%s] actuator stopped\n", tag);
+                dlog("[%s] actuator stopped", tag);
                 break;
             } else if (code == _PULSE_CODE_DISCONNECT) {
                 ConnectDetach(msg.pulse.scoid);
@@ -255,8 +256,7 @@ int main(int argc, char **argv)
             struct accd_state s;
             fill_state(&s);
             MsgReply(rcvid, EOK, &s, sizeof s);
-            printf("[%s] snapshot at cycle %llu given to pid %d\n", tag, (unsigned long long)last_cycle, info.pid);
-            fflush(stdout);
+            dlog("[%s] snapshot at cycle %llu given to pid %d", tag, (unsigned long long)last_cycle, info.pid);
             break;
         }
         case ACCD_PING: {
@@ -266,8 +266,9 @@ int main(int argc, char **argv)
         }
         case ACCD_EXIT:
             MsgReply(rcvid, EOK, NULL, 0);
-            printf("[%s] retired after %llu commands\n", tag, (unsigned long long)seq);
+            dlog("[%s] retired after %llu commands", tag, (unsigned long long)seq);
             close(fd);
+            dlog_flush();
             name_detach(att, 0);
             return 0;
         default:
@@ -276,5 +277,6 @@ int main(int argc, char **argv)
     }
     close(fd);
     name_detach(att, 0);
+    dlog_flush();
     return 0;
 }

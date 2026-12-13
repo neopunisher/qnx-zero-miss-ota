@@ -11,18 +11,18 @@ CC = qcc -V$(QCC_TARGET)
 CFLAGS = -O2 -Wall -Wextra -std=gnu11
 OUT = build/$(ARCH)
 PROGS = $(OUT)/actuator $(OUT)/accd-v1 $(OUT)/accd-v2 $(OUT)/accd-v3bad $(OUT)/swapd $(OUT)/loadgen
-HDRS = ota_proto.h accd_law.h
+HDRS = ota_proto.h accd_law.h dlog.h
 
 all: $(PROGS)
 
 $(OUT)/actuator: actuator.c $(HDRS) | $(OUT)
 	$(CC) $(CFLAGS) -o $@ $< -lslog2 -lm
 $(OUT)/accd-v1: accd.c $(HDRS) | $(OUT)
-	$(CC) $(CFLAGS) -DACCD_VERSION=1 -o $@ $< -lm
+	$(CC) $(CFLAGS) -DACCD_VERSION=1 -o $@ $< -lslog2 -lm
 $(OUT)/accd-v2: accd.c $(HDRS) | $(OUT)
-	$(CC) $(CFLAGS) -DACCD_VERSION=2 -o $@ $< -lm
+	$(CC) $(CFLAGS) -DACCD_VERSION=2 -o $@ $< -lslog2 -lm
 $(OUT)/accd-v3bad: accd.c $(HDRS) | $(OUT)
-	$(CC) $(CFLAGS) -DACCD_VERSION=3 -DACCD_BUGGY -o $@ $< -lm
+	$(CC) $(CFLAGS) -DACCD_VERSION=3 -DACCD_BUGGY -o $@ $< -lslog2 -lm
 $(OUT)/swapd: swapd.c $(HDRS) | $(OUT)
 	$(CC) $(CFLAGS) -o $@ $< -lslog2
 $(OUT)/loadgen: loadgen.c | $(OUT)

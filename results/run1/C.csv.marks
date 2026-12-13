@@ -1,0 +1,45 @@
+cycle,text
+103,register tok=1 v1 claim
+104,owner=1 v1
+2109,update: spawn /system/ota/accd-v3bad
+2111,register tok=2 v3
+2620,update: handoff to tok=2
+2621,owner=2 v3
+3622,update: ROLLBACK (missed/late command (overrun))
+3623,owner=1 v1
+3624,retire tok=2 v3
+4640,update: spawn /system/ota/accd-v3bad
+4640,register tok=3 v3
+5149,update: handoff to tok=3
+5150,owner=3 v3
+6151,update: ROLLBACK (missed/late command (overrun))
+6152,owner=1 v1
+6153,retire tok=3 v3
+7169,update: spawn /system/ota/accd-v3bad
+7169,register tok=4 v3
+7678,update: handoff to tok=4
+7679,owner=4 v3
+8680,update: ROLLBACK (missed/late command (overrun))
+8681,owner=1 v1
+8682,retire tok=4 v3
+9697,update: spawn /system/ota/accd-v3bad
+9697,register tok=5 v3
+10206,update: handoff to tok=5
+10207,owner=5 v3
+11208,update: ROLLBACK (missed/late command (overrun))
+11209,owner=1 v1
+11210,retire tok=5 v3
+12197,update: spawn /system/ota/accd-v3bad
+12197,register tok=6 v3
+12706,update: handoff to tok=6
+12707,owner=6 v3
+13708,update: ROLLBACK (missed/late command (overrun))
+13709,owner=1 v1
+13710,retire tok=6 v3
+14726,update: spawn /system/ota/accd-v3bad
+14726,register tok=7 v3
+15235,update: handoff to tok=7
+15236,owner=7 v3
+16236,update: ROLLBACK (NaN / out of envelope)
+16237,owner=1 v1
+16238,retire tok=7 v3

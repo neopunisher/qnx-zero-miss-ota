@@ -1,0 +1,9 @@
+[actuator] /dev/brake up: 1 kHz, tick prio 63, divergence tolerance 0.30 m/s^2, envelope [-8, 3]
+[loadgen] 2 spinning threads (50% duty) + 1 I/O thread at SCHED_FIFO 10
+[actuator] cycle 105: registered pid 794649 v1 token 1 (claims ownership)
+[accd v1 pid 794649] token 1, cold start at cycle 105, claiming the actuator
+[actuator] cycle 106: owner token 0 (v0) -> 1 (v1)
+[swapd     3.51 ms] /system/bin/accd-v1 pid 794649 owns /dev/brake (token 1) from cycle 107
+[actuator] SUMMARY cycles=64009 missed=1 fallback=0 late=1 dup=0 rejected=0 envelope=0 handoffs=1 faults=1 skipped_periods=4 active_lat_mean_us=9.1 active_lat_max_us=35.0 release_jitter_max_us=5337.0
+[actuator] wrote /data/ota/run1/A.csv (64009 cycles) and /data/ota/run1/A.csv.marks
+[accd v1 pid 794649] actuator stopped

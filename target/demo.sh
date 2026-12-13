@@ -3,8 +3,8 @@
 #
 # usage: ota-demo SCENARIO [OUTDIR] [COUNT]
 #   A  baseline: v1 alone for 60 s, under load (loadgen: 2 threads, 50% duty, SCHED_FIFO 10)
-#   B  COUNT (default 50) live updates v1 -> v2 -> v1 ... under load
-#   C  COUNT (default 5) updates to the faulty v3 (overrun bug) + 1 with the NaN bug: automatic rollback
+#   B  COUNT (default 100) live updates v1 -> v2 -> v1 ... under load
+#   C  COUNT (default 10) updates to the faulty v3 (overrun bug) + 1 with the NaN bug: automatic rollback
 #   D  COUNT (default 10) naive stop-and-restart updates, for comparison
 #   all  A, B, C, D
 # Results: OUTDIR (default /data/ota/run1)/<S>.csv (+ .marks, .log)
@@ -49,7 +49,7 @@ run_A() {
 }
 
 run_B() {
-    N=${COUNT:-50}
+    N=${COUNT:-100}
     echo "=== B: $N live updates (v1 <-> v2) under load ==="
     begin B 0
     i=1
@@ -68,7 +68,7 @@ run_B() {
 }
 
 run_C() {
-    N=${COUNT:-5}
+    N=${COUNT:-10}
     echo "=== C: $N updates to the faulty v3 (overrun), 1 with NaN: automatic rollback ==="
     begin C 0
     i=1

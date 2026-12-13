@@ -22,7 +22,8 @@
  *   3. applies a pending ownership handoff (so the switch is atomic between
  *      two cycles);
  *   4. steps the vehicle model, publishes the sensor frame for cycle k and
- *      pulses every controller.
+ *      pulses every controller: the oldest generation at priority 50, a newer
+ *      (unproven) one at 49, so a runaway update cannot starve its fallback.
  *
  * usage: actuator [--csv FILE] [--duration-s N] [--tol 0.30] [--prio 63]
  *
@@ -51,6 +52,7 @@
 #define PULSE_RELEASE (_PULSE_CODE_MINAVAIL + 9)
 #define TICK_LEAD_NS  50000ull
 #define MAX_MARKS     8192
+#define CTL_PRIO      50     /* controllers' release priority */
 
 struct ctl {
     int      used;
@@ -104,19 +106,8 @@ static pthread_t main_tid;
 static uint64_t cps;                  /* ClockCycles per second */
 static slog2_buffer_t slog;
 
-static void logf_(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
-static void logf_(const char *fmt, ...)
-{
-    char buf[256];
-    va_list ap;
-    va_start(ap, fmt);
-    vsnprintf(buf, sizeof buf, fmt, ap);
-    va_end(ap);
-    printf("[actuator] %s\n", buf);
-    fflush(stdout);
-    if (slog)
-        slog2c(slog, 0, SLOG2_INFO, buf);
-}
+#include "dlog.h"
+#define logf_ dlog
 
 static inline double cc_us(uint64_t d) { return (double)d * 1e6 / (double)cps; }
 
@@ -279,15 +270,24 @@ static void cycle_boundary(double wake_us)
     plant_sense(&plant, &f->gap_m, &f->vrel_mps, &f->v_mps, &f->a_mps2);
     cur_cycle = k;
     rel_cc = ClockCycles();
-    int coids[OTA_MAX_CTL], codes[OTA_MAX_CTL], n = 0;
+    /* Release priority: the oldest generation (the proven version) runs at
+     * CTL_PRIO, any newer one (shadow, or active on probation) one below, so a
+     * runaway update can never take the CPU from its own fallback. A pulse's
+     * priority is the priority the controller runs this cycle at. */
+    uint32_t oldest = 0;
+    for (int i = 0; i < OTA_MAX_CTL; i++)
+        if (ctls[i].used && (!oldest || ctls[i].token < oldest))
+            oldest = ctls[i].token;
+    int coids[OTA_MAX_CTL], codes[OTA_MAX_CTL], prios[OTA_MAX_CTL], n = 0;
     for (int i = 0; i < OTA_MAX_CTL; i++)
         if (ctls[i].used) {
             coids[n] = ctls[i].coid;
+            prios[n] = ctls[i].token == oldest ? CTL_PRIO : CTL_PRIO - 1;
             codes[n++] = ctls[i].token == owner_tok ? PC_TICK_ACTIVE : PC_TICK_FOLLOW;
         }
     pthread_mutex_unlock(&mtx);
     for (int i = 0; i < n; i++)
-        MsgSendPulse(coids[i], 50, codes[i], (int)(uint32_t)k);
+        MsgSendPulse(coids[i], prios[i], codes[i], (int)(uint32_t)k);
 }
 
 static uint64_t now_ns(void)
@@ -349,7 +349,7 @@ static void *tick_main(void *arg)
     pthread_mutex_lock(&mtx);
     for (int i = 0; i < OTA_MAX_CTL; i++)
         if (ctls[i].used)
-            MsgSendPulse(ctls[i].coid, 50, PC_STOP, 0);
+            MsgSendPulse(ctls[i].coid, CTL_PRIO, PC_STOP, 0);
     if (sub_coid != -1)
         MsgSendPulse(sub_coid, 50, PC_STOP, 0);
     pthread_mutex_unlock(&mtx);
@@ -643,6 +643,7 @@ int main(int argc, char **argv)
     sc.buffer_config[0].num_pages = 4;
     if (slog2_register(&sc, &slog, 0) == -1)
         slog = NULL;
+    dlog_start("[actuator] ", slog);
 
     plant_init(&plant);
     struct brake_frame *f0 = &ring[0];
@@ -683,6 +684,7 @@ int main(int argc, char **argv)
     }
     stop_flag = 1;
     pthread_join(tick, NULL);
+    dlog_flush();
     dump();
     return 0;
 }

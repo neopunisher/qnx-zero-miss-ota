@@ -1,0 +1,730 @@
+[actuator] /dev/brake up: 1 kHz, tick prio 63, divergence tolerance 0.30 m/s^2, envelope [-8, 3]
+[loadgen] 2 spinning threads (50% duty) + 1 I/O thread at SCHED_FIFO 10
+[actuator] cycle 104: registered pid 897050 v1 token 1 (claims ownership)
+[accd v1 pid 897050] token 1, cold start at cycle 104, claiming the actuator
+[actuator] cycle 105: owner token 0 (v0) -> 1 (v1)
+[swapd     2.51 ms] /system/bin/accd-v1 pid 897050 owns /dev/brake (token 1) from cycle 106
+--- swap 1/50 -> accd-v2
+[swapd     0.12 ms] UPDATE v1 (pid 897050, token 1) -> /system/ota/accd-v2, cycle 2118
+[actuator] cycle 2121: registered pid 942105 v2 token 2 (shadow)
+[accd v1 pid 897050] snapshot at cycle 2121 given to pid 942105
+[accd v2 pid 942105] token 2, joined accd_897050: state schema 1 (v1) at cycle 2121 imported as schema 2 in 21 us
+[swapd     4.45 ms] phase SPAWN  : pid 942105 registered as SHADOW, token 2, v2, after 4.34 ms (state snapshot via MsgSend to accd_897050)
+[actuator] cycle 2432: owner token 1 (v1) -> 2 (v2)
+[swapd   312.46 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v2 - v1| = 0.080 m/s^2 (tol 0.30), 0 over
+[swapd   312.49 ms] phase HANDOFF: token 2 owns /dev/brake from cycle 2432; v1 stays warm as HOT STANDBY
+[actuator] cycle 2937: controller token 1 pid 897050 v1 removed (retired)
+[accd v1 pid 897050] retired after 2833 commands
+[swapd   818.45 ms] phase PROBATION: 500 cycles clean
+[swapd   818.56 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 818 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=2118..2937 from=v1 to=v2 handoff=2432 shadow_max_div=0.0800 total_ms=818
+--- swap 2/50 -> accd-v1
+[actuator] cycle 3254: registered pid 1003546 v1 token 3 (shadow)
+[accd v2 pid 942105] snapshot at cycle 3254 given to pid 1003546
+[accd v1 pid 1003546] token 3, joined accd_942105: state schema 2 (v2) at cycle 3254 imported as schema 1 in 20 us
+[swapd     0.18 ms] UPDATE v2 (pid 942105, token 2) -> /system/bin/accd-v1, cycle 3254
+[swapd     3.11 ms] phase SPAWN  : pid 1003546 registered as SHADOW, token 3, v1, after 2.92 ms (state snapshot via MsgSend to accd_942105)
+[actuator] cycle 3566: owner token 2 (v2) -> 3 (v1)
+[swapd   311.12 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.056 m/s^2 (tol 0.30), 0 over
+[swapd   311.14 ms] phase HANDOFF: token 3 owns /dev/brake from cycle 3566; v2 stays warm as HOT STANDBY
+[swapd   810.55 ms] phase PROBATION: FAULT at cycle 3566: v1 missed/late command (overrun)
+[swapd   810.56 ms] phase ROLLBACK: token 2 (v2) owns /dev/brake again from cycle 3568 (2 cycles after the fault)
+[actuator] cycle 3568: owner token 3 (v1) -> 2 (v2)
+[actuator] cycle 3569: controller token 3 pid 1003546 v1 removed (retired)
+[swapd   818.11 ms] v1 retired and killed; v2 never stopped. missed cycles during the whole update: 1
+RESULT kind=update outcome=rolled_back missed_delta=1 fallback_delta=0 late_delta=2 cycles=3254..3574 from=v2 to=v1 handoff=3566 fault_cycle=3566 rollback_cycle=3568
+--- swap 3/50 -> accd-v2
+[actuator] cycle 3902: registered pid 1056797 v2 token 4 (shadow)
+[accd v2 pid 942105] snapshot at cycle 3902 given to pid 1056797
+[accd v2 pid 1056797] token 4, joined accd_942105: state schema 2 (v2) at cycle 3902 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v2 (pid 942105, token 2) -> /system/ota/accd-v2, cycle 3901
+[swapd     3.30 ms] phase SPAWN  : pid 1056797 registered as SHADOW, token 4, v2, after 3.19 ms (state snapshot via MsgSend to accd_942105)
+[swapd   311.32 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v2| = 0.000 m/s^2 (tol 0.30), 0 over
+[swapd   311.34 ms] phase HANDOFF: token 4 owns /dev/brake from cycle 4214; v2 stays warm as HOT STANDBY
+[actuator] cycle 4214: owner token 2 (v2) -> 4 (v2)
+[actuator] cycle 4719: controller token 2 pid 942105 v2 removed (retired)
+[accd v2 pid 942105] retired after 4604 commands
+[swapd   817.28 ms] phase PROBATION: 500 cycles clean
+[swapd   817.38 ms] phase COMMIT : v2 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=3901..4719 from=v2 to=v2 handoff=4214 shadow_max_div=0.0000 total_ms=817
+--- swap 4/50 -> accd-v1
+[actuator] cycle 5033: registered pid 1118233 v1 token 5 (shadow)
+[accd v2 pid 1056797] snapshot at cycle 5033 given to pid 1118233
+[accd v1 pid 1118233] token 5, joined accd_1056797: state schema 2 (v2) at cycle 5033 imported as schema 1 in 18 us
+[swapd     0.10 ms] UPDATE v2 (pid 1056797, token 4) -> /system/bin/accd-v1, cycle 5032
+[swapd     3.27 ms] phase SPAWN  : pid 1118233 registered as SHADOW, token 5, v1, after 3.17 ms (state snapshot via MsgSend to accd_1056797)
+[swapd   311.26 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.069 m/s^2 (tol 0.30), 0 over
+[swapd   311.29 ms] phase HANDOFF: token 5 owns /dev/brake from cycle 5345; v2 stays warm as HOT STANDBY
+[actuator] cycle 5345: owner token 4 (v2) -> 5 (v1)
+[actuator] cycle 5850: controller token 4 pid 1056797 v2 removed (retired)
+[accd v2 pid 1056797] retired after 5735 commands
+[swapd   817.25 ms] phase PROBATION: 500 cycles clean
+[swapd   817.35 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=5032..5850 from=v2 to=v1 handoff=5345 shadow_max_div=0.0689 total_ms=817
+--- swap 5/50 -> accd-v2
+[actuator] cycle 6164: registered pid 1175578 v2 token 6 (shadow)
+[accd v1 pid 1118233] snapshot at cycle 6164 given to pid 1175578
+[accd v2 pid 1175578] token 6, joined accd_1118233: state schema 1 (v1) at cycle 6164 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 1118233, token 5) -> /system/ota/accd-v2, cycle 6163
+[swapd     3.21 ms] phase SPAWN  : pid 1175578 registered as SHADOW, token 6, v2, after 3.10 ms (state snapshot via MsgSend to accd_1118233)
+[swapd   311.21 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v2 - v1| = 0.068 m/s^2 (tol 0.30), 0 over
+[swapd   311.24 ms] phase HANDOFF: token 6 owns /dev/brake from cycle 6476; v1 stays warm as HOT STANDBY
+[actuator] cycle 6476: owner token 5 (v1) -> 6 (v2)
+[actuator] cycle 6981: controller token 5 pid 1118233 v1 removed (retired)
+[accd v1 pid 1118233] retired after 6866 commands
+[swapd   817.21 ms] phase PROBATION: 500 cycles clean
+[swapd   817.31 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=6163..6981 from=v1 to=v2 handoff=6476 shadow_max_div=0.0681 total_ms=817
+--- swap 6/50 -> accd-v1
+[actuator] cycle 7294: registered pid 1232924 v1 token 7 (shadow)
+[accd v2 pid 1175578] snapshot at cycle 7294 given to pid 1232924
+[accd v1 pid 1232924] token 7, joined accd_1175578: state schema 2 (v2) at cycle 7294 imported as schema 1 in 20 us
+[swapd     0.10 ms] UPDATE v2 (pid 1175578, token 6) -> /system/bin/accd-v1, cycle 7293
+[swapd     3.21 ms] phase SPAWN  : pid 1232924 registered as SHADOW, token 7, v1, after 3.10 ms (state snapshot via MsgSend to accd_1175578)
+[swapd   311.22 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.069 m/s^2 (tol 0.30), 0 over
+[swapd   311.24 ms] phase HANDOFF: token 7 owns /dev/brake from cycle 7606; v2 stays warm as HOT STANDBY
+[actuator] cycle 7606: owner token 6 (v2) -> 7 (v1)
+[actuator] cycle 8111: controller token 6 pid 1175578 v2 removed (retired)
+[accd v2 pid 1175578] retired after 7996 commands
+[swapd   817.20 ms] phase PROBATION: 500 cycles clean
+[swapd   817.30 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=7293..8111 from=v2 to=v1 handoff=7606 shadow_max_div=0.0689 total_ms=817
+--- swap 7/50 -> accd-v2
+[actuator] cycle 8423: registered pid 1286171 v2 token 8 (shadow)
+[accd v1 pid 1232924] snapshot at cycle 8423 given to pid 1286171
+[accd v2 pid 1286171] token 8, joined accd_1232924: state schema 1 (v1) at cycle 8423 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 1232924, token 7) -> /system/ota/accd-v2, cycle 8422
+[swapd     3.39 ms] phase SPAWN  : pid 1286171 registered as SHADOW, token 8, v2, after 3.28 ms (state snapshot via MsgSend to accd_1232924)
+[swapd   311.40 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.135 m/s^2 (tol 0.30), 0 over
+[swapd   311.43 ms] phase HANDOFF: token 8 owns /dev/brake from cycle 8735; v1 stays warm as HOT STANDBY
+[actuator] cycle 8735: owner token 7 (v1) -> 8 (v2)
+[actuator] cycle 9240: controller token 7 pid 1232924 v1 removed (retired)
+[accd v1 pid 1232924] retired after 9125 commands
+[swapd   817.38 ms] phase PROBATION: 500 cycles clean
+[swapd   817.48 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=8422..9240 from=v1 to=v2 handoff=8735 shadow_max_div=0.1349 total_ms=817
+--- swap 8/50 -> accd-v1
+[actuator] cycle 9554: registered pid 1347609 v1 token 9 (shadow)
+[accd v2 pid 1286171] snapshot at cycle 9554 given to pid 1347609
+[accd v1 pid 1347609] token 9, joined accd_1286171: state schema 2 (v2) at cycle 9554 imported as schema 1 in 12 us
+[swapd     0.10 ms] UPDATE v2 (pid 1286171, token 8) -> /system/bin/accd-v1, cycle 9553
+[swapd     3.37 ms] phase SPAWN  : pid 1347609 registered as SHADOW, token 9, v1, after 3.27 ms (state snapshot via MsgSend to accd_1286171)
+[swapd   311.37 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.114 m/s^2 (tol 0.30), 0 over
+[swapd   311.40 ms] phase HANDOFF: token 9 owns /dev/brake from cycle 9866; v2 stays warm as HOT STANDBY
+[actuator] cycle 9866: owner token 8 (v2) -> 9 (v1)
+[actuator] cycle 10371: controller token 8 pid 1286171 v2 removed (retired)
+[accd v2 pid 1286171] retired after 10256 commands
+[swapd   817.37 ms] phase PROBATION: 500 cycles clean
+[swapd   817.47 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=9553..10371 from=v2 to=v1 handoff=9866 shadow_max_div=0.1139 total_ms=817
+--- swap 9/50 -> accd-v2
+[actuator] cycle 10684: registered pid 1404954 v2 token 10 (shadow)
+[accd v1 pid 1347609] snapshot at cycle 10684 given to pid 1404954
+[accd v2 pid 1404954] token 10, joined accd_1347609: state schema 1 (v1) at cycle 10684 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 1347609, token 9) -> /system/ota/accd-v2, cycle 10683
+[swapd     3.38 ms] phase SPAWN  : pid 1404954 registered as SHADOW, token 10, v2, after 3.28 ms (state snapshot via MsgSend to accd_1347609)
+[swapd   311.39 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v2 - v1| = 0.106 m/s^2 (tol 0.30), 0 over
+[swapd   311.42 ms] phase HANDOFF: token 10 owns /dev/brake from cycle 10996; v1 stays warm as HOT STANDBY
+[actuator] cycle 10996: owner token 9 (v1) -> 10 (v2)
+[actuator] cycle 11501: controller token 9 pid 1347609 v1 removed (retired)
+[accd v1 pid 1347609] retired after 11386 commands
+[swapd   817.42 ms] phase PROBATION: 500 cycles clean
+[swapd   817.50 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=10683..11501 from=v1 to=v2 handoff=10996 shadow_max_div=0.1058 total_ms=817
+--- swap 10/50 -> accd-v1
+[actuator] cycle 11813: registered pid 1462297 v1 token 11 (shadow)
+[accd v2 pid 1404954] snapshot at cycle 11813 given to pid 1462297
+[accd v1 pid 1462297] token 11, joined accd_1404954: state schema 2 (v2) at cycle 11813 imported as schema 1 in 20 us
+[swapd     0.10 ms] UPDATE v2 (pid 1404954, token 10) -> /system/bin/accd-v1, cycle 11812
+[swapd     3.33 ms] phase SPAWN  : pid 1462297 registered as SHADOW, token 11, v1, after 3.23 ms (state snapshot via MsgSend to accd_1404954)
+[swapd   311.33 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.090 m/s^2 (tol 0.30), 0 over
+[swapd   311.36 ms] phase HANDOFF: token 11 owns /dev/brake from cycle 12125; v2 stays warm as HOT STANDBY
+[actuator] cycle 12125: owner token 10 (v2) -> 11 (v1)
+[actuator] cycle 12630: controller token 10 pid 1404954 v2 removed (retired)
+[accd v2 pid 1404954] retired after 12515 commands
+[swapd   817.32 ms] phase PROBATION: 500 cycles clean
+[swapd   817.42 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=11812..12630 from=v2 to=v1 handoff=12125 shadow_max_div=0.0901 total_ms=817
+--- swap 11/50 -> accd-v2
+[actuator] cycle 12944: registered pid 1519642 v2 token 12 (shadow)
+[accd v1 pid 1462297] snapshot at cycle 12944 given to pid 1519642
+[accd v2 pid 1519642] token 12, joined accd_1462297: state schema 1 (v1) at cycle 12944 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 1462297, token 11) -> /system/ota/accd-v2, cycle 12943
+[swapd     3.48 ms] phase SPAWN  : pid 1519642 registered as SHADOW, token 12, v2, after 3.37 ms (state snapshot via MsgSend to accd_1462297)
+[swapd   311.48 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.068 m/s^2 (tol 0.30), 0 over
+[swapd   311.51 ms] phase HANDOFF: token 12 owns /dev/brake from cycle 13256; v1 stays warm as HOT STANDBY
+[actuator] cycle 13256: owner token 11 (v1) -> 12 (v2)
+[actuator] cycle 13761: controller token 11 pid 1462297 v1 removed (retired)
+[swapd   817.50 ms] phase PROBATION: 500 cycles clean
+[accd v1 pid 1462297] retired after 13646 commands
+[swapd   824.44 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 824 ms, missed cycles: 1
+RESULT kind=update outcome=committed missed_delta=1 fallback_delta=0 late_delta=1 cycles=12943..13763 from=v1 to=v2 handoff=13256 shadow_max_div=0.0683 total_ms=824
+--- swap 12/50 -> accd-v1
+[actuator] cycle 14076: registered pid 1576985 v1 token 13 (shadow)
+[accd v2 pid 1519642] snapshot at cycle 14076 given to pid 1576985
+[accd v1 pid 1576985] token 13, joined accd_1519642: state schema 2 (v2) at cycle 14076 imported as schema 1 in 23 us
+[swapd     0.10 ms] UPDATE v2 (pid 1519642, token 12) -> /system/bin/accd-v1, cycle 14075
+[swapd     2.46 ms] phase SPAWN  : pid 1576985 registered as SHADOW, token 13, v1, after 2.35 ms (state snapshot via MsgSend to accd_1519642)
+[swapd   310.46 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.128 m/s^2 (tol 0.30), 0 over
+[swapd   310.49 ms] phase HANDOFF: token 13 owns /dev/brake from cycle 14387; v2 stays warm as HOT STANDBY
+[actuator] cycle 14387: owner token 12 (v2) -> 13 (v1)
+[actuator] cycle 14892: controller token 12 pid 1519642 v2 removed (retired)
+[accd v2 pid 1519642] retired after 14776 commands
+[swapd   816.45 ms] phase PROBATION: 500 cycles clean
+[swapd   816.55 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 816 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=14075..14892 from=v2 to=v1 handoff=14387 shadow_max_div=0.1280 total_ms=816
+--- swap 13/50 -> accd-v2
+[actuator] cycle 15206: registered pid 1634330 v2 token 14 (shadow)
+[accd v1 pid 1576985] snapshot at cycle 15206 given to pid 1634330
+[accd v2 pid 1634330] token 14, joined accd_1576985: state schema 1 (v1) at cycle 15206 imported as schema 2 in 21 us
+[swapd     0.11 ms] UPDATE v1 (pid 1576985, token 13) -> /system/ota/accd-v2, cycle 15205
+[swapd     3.38 ms] phase SPAWN  : pid 1634330 registered as SHADOW, token 14, v2, after 3.27 ms (state snapshot via MsgSend to accd_1576985)
+[swapd   311.40 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.102 m/s^2 (tol 0.30), 0 over
+[swapd   311.43 ms] phase HANDOFF: token 14 owns /dev/brake from cycle 15518; v1 stays warm as HOT STANDBY
+[actuator] cycle 15518: owner token 13 (v1) -> 14 (v2)
+[actuator] cycle 16023: controller token 13 pid 1576985 v1 removed (retired)
+[accd v1 pid 1576985] retired after 15907 commands
+[swapd   817.39 ms] phase PROBATION: 500 cycles clean
+[swapd   817.48 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=15205..16023 from=v1 to=v2 handoff=15518 shadow_max_div=0.1019 total_ms=817
+--- swap 14/50 -> accd-v1
+[actuator] cycle 16337: registered pid 1691673 v1 token 15 (shadow)
+[accd v2 pid 1634330] snapshot at cycle 16337 given to pid 1691673
+[accd v1 pid 1691673] token 15, joined accd_1634330: state schema 2 (v2) at cycle 16337 imported as schema 1 in 23 us
+[swapd     0.10 ms] UPDATE v2 (pid 1634330, token 14) -> /system/bin/accd-v1, cycle 16336
+[swapd     3.44 ms] phase SPAWN  : pid 1691673 registered as SHADOW, token 15, v1, after 3.33 ms (state snapshot via MsgSend to accd_1634330)
+[swapd   311.44 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.085 m/s^2 (tol 0.30), 0 over
+[swapd   311.47 ms] phase HANDOFF: token 15 owns /dev/brake from cycle 16649; v2 stays warm as HOT STANDBY
+[actuator] cycle 16649: owner token 14 (v2) -> 15 (v1)
+[actuator] cycle 17154: controller token 14 pid 1634330 v2 removed (retired)
+[accd v2 pid 1634330] retired after 17038 commands
+[swapd   817.43 ms] phase PROBATION: 500 cycles clean
+[swapd   817.52 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=16336..17154 from=v2 to=v1 handoff=16649 shadow_max_div=0.0854 total_ms=817
+--- swap 15/50 -> accd-v2
+[actuator] cycle 17525: registered pid 1749020 v2 token 16 (shadow)
+[accd v1 pid 1691673] snapshot at cycle 17525 given to pid 1749020
+[accd v2 pid 1749020] token 16, joined accd_1691673: state schema 1 (v1) at cycle 17525 imported as schema 2 in 14 us
+[swapd     0.11 ms] UPDATE v1 (pid 1691673, token 15) -> /system/ota/accd-v2, cycle 17525
+[swapd     2.93 ms] phase SPAWN  : pid 1749020 registered as SHADOW, token 16, v2, after 2.82 ms (state snapshot via MsgSend to accd_1691673)
+[swapd   310.98 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.075 m/s^2 (tol 0.30), 0 over
+[swapd   311.00 ms] phase HANDOFF: token 16 owns /dev/brake from cycle 17837; v1 stays warm as HOT STANDBY
+[actuator] cycle 17837: owner token 15 (v1) -> 16 (v2)
+[actuator] cycle 18342: controller token 15 pid 1691673 v1 removed (retired)
+[accd v1 pid 1691673] retired after 18226 commands
+[swapd   816.94 ms] phase PROBATION: 500 cycles clean
+[swapd   817.04 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=17525..18342 from=v1 to=v2 handoff=17837 shadow_max_div=0.0753 total_ms=817
+--- swap 16/50 -> accd-v1
+[actuator] cycle 18655: registered pid 1806361 v1 token 17 (shadow)
+[accd v2 pid 1749020] snapshot at cycle 18655 given to pid 1806361
+[accd v1 pid 1806361] token 17, joined accd_1749020: state schema 2 (v2) at cycle 18655 imported as schema 1 in 19 us
+[swapd     0.10 ms] UPDATE v2 (pid 1749020, token 16) -> /system/bin/accd-v1, cycle 18654
+[swapd     3.37 ms] phase SPAWN  : pid 1806361 registered as SHADOW, token 17, v1, after 3.27 ms (state snapshot via MsgSend to accd_1749020)
+[swapd   311.37 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.068 m/s^2 (tol 0.30), 0 over
+[swapd   311.41 ms] phase HANDOFF: token 17 owns /dev/brake from cycle 18967; v2 stays warm as HOT STANDBY
+[actuator] cycle 18967: owner token 16 (v2) -> 17 (v1)
+[actuator] cycle 19472: controller token 16 pid 1749020 v2 removed (retired)
+[accd v2 pid 1749020] retired after 19356 commands
+[swapd   817.39 ms] phase PROBATION: 500 cycles clean
+[swapd   817.47 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=18654..19472 from=v2 to=v1 handoff=18967 shadow_max_div=0.0685 total_ms=817
+--- swap 17/50 -> accd-v2
+[actuator] cycle 19785: registered pid 1863706 v2 token 18 (shadow)
+[accd v1 pid 1806361] snapshot at cycle 19785 given to pid 1863706
+[accd v2 pid 1863706] token 18, joined accd_1806361: state schema 1 (v1) at cycle 19785 imported as schema 2 in 21 us
+[swapd     0.10 ms] UPDATE v1 (pid 1806361, token 17) -> /system/ota/accd-v2, cycle 19784
+[swapd     3.18 ms] phase SPAWN  : pid 1863706 registered as SHADOW, token 18, v2, after 3.08 ms (state snapshot via MsgSend to accd_1806361)
+[swapd   311.20 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.079 m/s^2 (tol 0.30), 0 over
+[swapd   311.22 ms] phase HANDOFF: token 18 owns /dev/brake from cycle 20097; v1 stays warm as HOT STANDBY
+[actuator] cycle 20097: owner token 17 (v1) -> 18 (v2)
+[actuator] cycle 20602: controller token 17 pid 1806361 v1 removed (retired)
+[accd v1 pid 1806361] retired after 20486 commands
+[swapd   817.18 ms] phase PROBATION: 500 cycles clean
+[swapd   817.27 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=19784..20602 from=v1 to=v2 handoff=20097 shadow_max_div=0.0789 total_ms=817
+--- swap 18/50 -> accd-v1
+[actuator] cycle 20915: registered pid 1916953 v1 token 19 (shadow)
+[accd v2 pid 1863706] snapshot at cycle 20915 given to pid 1916953
+[accd v1 pid 1916953] token 19, joined accd_1863706: state schema 2 (v2) at cycle 20915 imported as schema 1 in 20 us
+[swapd     0.11 ms] UPDATE v2 (pid 1863706, token 18) -> /system/bin/accd-v1, cycle 20915
+[swapd     3.10 ms] phase SPAWN  : pid 1916953 registered as SHADOW, token 19, v1, after 2.98 ms (state snapshot via MsgSend to accd_1863706)
+[swapd   311.10 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.064 m/s^2 (tol 0.30), 0 over
+[swapd   311.13 ms] phase HANDOFF: token 19 owns /dev/brake from cycle 21227; v2 stays warm as HOT STANDBY
+[actuator] cycle 21227: owner token 18 (v2) -> 19 (v1)
+[actuator] cycle 21732: controller token 18 pid 1863706 v2 removed (retired)
+[accd v2 pid 1863706] retired after 21616 commands
+[swapd   817.11 ms] phase PROBATION: 500 cycles clean
+[swapd   817.21 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=20915..21732 from=v2 to=v1 handoff=21227 shadow_max_div=0.0643 total_ms=817
+--- swap 19/50 -> accd-v2
+[actuator] cycle 22045: registered pid 1978394 v2 token 20 (shadow)
+[accd v1 pid 1916953] snapshot at cycle 22045 given to pid 1978394
+[accd v2 pid 1978394] token 20, joined accd_1916953: state schema 1 (v1) at cycle 22045 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 1916953, token 19) -> /system/ota/accd-v2, cycle 22044
+[swapd     2.60 ms] phase SPAWN  : pid 1978394 registered as SHADOW, token 20, v2, after 2.49 ms (state snapshot via MsgSend to accd_1916953)
+[swapd   310.61 ms] phase SHADOW : 308 cycles compared in 308 ms, max |v2 - v1| = 0.068 m/s^2 (tol 0.30), 0 over
+[swapd   310.64 ms] phase HANDOFF: token 20 owns /dev/brake from cycle 22356; v1 stays warm as HOT STANDBY
+[actuator] cycle 22356: owner token 19 (v1) -> 20 (v2)
+[actuator] cycle 22861: controller token 19 pid 1916953 v1 removed (retired)
+[accd v1 pid 1916953] retired after 22745 commands
+[swapd   816.59 ms] phase PROBATION: 500 cycles clean
+[swapd   816.68 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=22044..22861 from=v1 to=v2 handoff=22356 shadow_max_div=0.0681 total_ms=817
+--- swap 20/50 -> accd-v1
+[actuator] cycle 23173: registered pid 2035737 v1 token 21 (shadow)
+[accd v2 pid 1978394] snapshot at cycle 23173 given to pid 2035737
+[accd v1 pid 2035737] token 21, joined accd_1978394: state schema 2 (v2) at cycle 23173 imported as schema 1 in 20 us
+[swapd     0.10 ms] UPDATE v2 (pid 1978394, token 20) -> /system/bin/accd-v1, cycle 23173
+[swapd     2.93 ms] phase SPAWN  : pid 2035737 registered as SHADOW, token 21, v1, after 2.83 ms (state snapshot via MsgSend to accd_1978394)
+[swapd   310.92 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.068 m/s^2 (tol 0.30), 0 over
+[swapd   310.95 ms] phase HANDOFF: token 21 owns /dev/brake from cycle 23485; v2 stays warm as HOT STANDBY
+[actuator] cycle 23485: owner token 20 (v2) -> 21 (v1)
+[actuator] cycle 23990: controller token 20 pid 1978394 v2 removed (retired)
+[accd v2 pid 1978394] retired after 23874 commands
+[swapd   816.94 ms] phase PROBATION: 500 cycles clean
+[swapd   817.04 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=23173..23990 from=v2 to=v1 handoff=23485 shadow_max_div=0.0676 total_ms=817
+--- swap 21/50 -> accd-v2
+[actuator] cycle 24302: registered pid 2093082 v2 token 22 (shadow)
+[accd v1 pid 2035737] snapshot at cycle 24302 given to pid 2093082
+[accd v2 pid 2093082] token 22, joined accd_2035737: state schema 1 (v1) at cycle 24302 imported as schema 2 in 20 us
+[swapd     0.13 ms] UPDATE v1 (pid 2035737, token 21) -> /system/ota/accd-v2, cycle 24302
+[swapd     3.07 ms] phase SPAWN  : pid 2093082 registered as SHADOW, token 22, v2, after 2.94 ms (state snapshot via MsgSend to accd_2035737)
+[swapd   311.07 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.072 m/s^2 (tol 0.30), 0 over
+[swapd   311.10 ms] phase HANDOFF: token 22 owns /dev/brake from cycle 24614; v1 stays warm as HOT STANDBY
+[actuator] cycle 24614: owner token 21 (v1) -> 22 (v2)
+[actuator] cycle 25119: controller token 21 pid 2035737 v1 removed (retired)
+[accd v1 pid 2035737] retired after 25003 commands
+[swapd   817.06 ms] phase PROBATION: 500 cycles clean
+[swapd   817.15 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=24302..25119 from=v1 to=v2 handoff=24614 shadow_max_div=0.0722 total_ms=817
+--- swap 22/50 -> accd-v1
+[actuator] cycle 25432: registered pid 2150425 v1 token 23 (shadow)
+[accd v2 pid 2093082] snapshot at cycle 25432 given to pid 2150425
+[accd v1 pid 2150425] token 23, joined accd_2093082: state schema 2 (v2) at cycle 25432 imported as schema 1 in 20 us
+[swapd     0.13 ms] UPDATE v2 (pid 2093082, token 22) -> /system/bin/accd-v1, cycle 25432
+[swapd     3.11 ms] phase SPAWN  : pid 2150425 registered as SHADOW, token 23, v1, after 2.97 ms (state snapshot via MsgSend to accd_2093082)
+[swapd   311.12 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.071 m/s^2 (tol 0.30), 0 over
+[actuator] cycle 25744: owner token 22 (v2) -> 23 (v1)
+[swapd   311.15 ms] phase HANDOFF: token 23 owns /dev/brake from cycle 25744; v2 stays warm as HOT STANDBY
+[swapd   332.41 ms] phase PROBATION: FAULT at cycle 25744: v1 missed/late command (overrun)
+[swapd   332.42 ms] phase ROLLBACK: token 22 (v2) owns /dev/brake again from cycle 25746 (2 cycles after the fault)
+[actuator] cycle 25746: owner token 23 (v1) -> 22 (v2)
+[actuator] cycle 25747: controller token 23 pid 2150425 v1 removed (retired)
+[swapd   340.09 ms] v1 retired and killed; v2 never stopped. missed cycles during the whole update: 1
+RESULT kind=update outcome=rolled_back missed_delta=1 fallback_delta=0 late_delta=2 cycles=25432..25753 from=v2 to=v1 handoff=25744 fault_cycle=25744 rollback_cycle=25746
+--- swap 23/50 -> accd-v2
+[actuator] cycle 26068: registered pid 2203673 v2 token 24 (shadow)
+[accd v2 pid 2093082] snapshot at cycle 26068 given to pid 2203673
+[accd v2 pid 2203673] token 24, joined accd_2093082: state schema 2 (v2) at cycle 26068 imported as schema 2 in 31 us
+[swapd     0.17 ms] UPDATE v2 (pid 2093082, token 22) -> /system/ota/accd-v2, cycle 26067
+[swapd     3.31 ms] phase SPAWN  : pid 2203673 registered as SHADOW, token 24, v2, after 3.13 ms (state snapshot via MsgSend to accd_2093082)
+[swapd   311.30 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v2| = 0.000 m/s^2 (tol 0.30), 0 over
+[swapd   311.33 ms] phase HANDOFF: token 24 owns /dev/brake from cycle 26380; v2 stays warm as HOT STANDBY
+[actuator] cycle 26380: owner token 22 (v2) -> 24 (v2)
+[actuator] cycle 26885: controller token 22 pid 2093082 v2 removed (retired)
+[accd v2 pid 2093082] retired after 26768 commands
+[swapd   817.28 ms] phase PROBATION: 500 cycles clean
+[swapd   817.37 ms] phase COMMIT : v2 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=26067..26885 from=v2 to=v2 handoff=26380 shadow_max_div=0.0000 total_ms=817
+--- swap 24/50 -> accd-v1
+[actuator] cycle 27198: registered pid 2265114 v1 token 25 (shadow)
+[accd v2 pid 2203673] snapshot at cycle 27198 given to pid 2265114
+[accd v1 pid 2265114] token 25, joined accd_2203673: state schema 2 (v2) at cycle 27198 imported as schema 1 in 20 us
+[swapd     0.15 ms] UPDATE v2 (pid 2203673, token 24) -> /system/bin/accd-v1, cycle 27197
+[swapd     3.41 ms] phase SPAWN  : pid 2265114 registered as SHADOW, token 25, v1, after 3.25 ms (state snapshot via MsgSend to accd_2203673)
+[actuator] cycle 27510: owner token 24 (v2) -> 25 (v1)
+[swapd   311.41 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.059 m/s^2 (tol 0.30), 0 over
+[swapd   311.44 ms] phase HANDOFF: token 25 owns /dev/brake from cycle 27510; v2 stays warm as HOT STANDBY
+[swapd   373.65 ms] phase PROBATION: FAULT at cycle 27510: v1 missed/late command (overrun)
+[swapd   373.67 ms] phase ROLLBACK: token 24 (v2) owns /dev/brake again from cycle 27512 (2 cycles after the fault)
+[actuator] cycle 27512: owner token 25 (v1) -> 24 (v2)
+[actuator] cycle 27513: controller token 25 pid 2265114 v1 removed (retired)
+[swapd   381.41 ms] v1 retired and killed; v2 never stopped. missed cycles during the whole update: 1
+RESULT kind=update outcome=rolled_back missed_delta=1 fallback_delta=0 late_delta=2 cycles=27197..27519 from=v2 to=v1 handoff=27510 fault_cycle=27510 rollback_cycle=27512
+--- swap 25/50 -> accd-v2
+[actuator] cycle 27832: registered pid 2318362 v2 token 26 (shadow)
+[accd v2 pid 2203673] snapshot at cycle 27832 given to pid 2318362
+[accd v2 pid 2318362] token 26, joined accd_2203673: state schema 2 (v2) at cycle 27832 imported as schema 2 in 19 us
+[swapd     0.12 ms] UPDATE v2 (pid 2203673, token 24) -> /system/ota/accd-v2, cycle 27831
+[swapd     3.14 ms] phase SPAWN  : pid 2318362 registered as SHADOW, token 26, v2, after 3.03 ms (state snapshot via MsgSend to accd_2203673)
+[swapd   311.17 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v2| = 0.000 m/s^2 (tol 0.30), 0 over
+[swapd   311.19 ms] phase HANDOFF: token 26 owns /dev/brake from cycle 28144; v2 stays warm as HOT STANDBY
+[actuator] cycle 28144: owner token 24 (v2) -> 26 (v2)
+[actuator] cycle 28649: controller token 24 pid 2203673 v2 removed (retired)
+[accd v2 pid 2203673] retired after 28531 commands
+[swapd   817.13 ms] phase PROBATION: 500 cycles clean
+[swapd   817.23 ms] phase COMMIT : v2 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=27831..28649 from=v2 to=v2 handoff=28144 shadow_max_div=0.0000 total_ms=817
+--- swap 26/50 -> accd-v1
+[actuator] cycle 28964: registered pid 2379804 v1 token 27 (shadow)
+[accd v2 pid 2318362] snapshot at cycle 28964 given to pid 2379804
+[accd v1 pid 2379804] token 27, joined accd_2318362: state schema 2 (v2) at cycle 28964 imported as schema 1 in 20 us
+[swapd     0.15 ms] UPDATE v2 (pid 2318362, token 26) -> /system/bin/accd-v1, cycle 28963
+[swapd     3.46 ms] phase SPAWN  : pid 2379804 registered as SHADOW, token 27, v1, after 3.31 ms (state snapshot via MsgSend to accd_2318362)
+[swapd   311.48 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.071 m/s^2 (tol 0.30), 0 over
+[swapd   311.51 ms] phase HANDOFF: token 27 owns /dev/brake from cycle 29276; v2 stays warm as HOT STANDBY
+[actuator] cycle 29276: owner token 26 (v2) -> 27 (v1)
+[actuator] cycle 29781: controller token 26 pid 2318362 v2 removed (retired)
+[accd v2 pid 2318362] retired after 29663 commands
+[swapd   817.49 ms] phase PROBATION: 500 cycles clean
+[swapd   817.59 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=28963..29781 from=v2 to=v1 handoff=29276 shadow_max_div=0.0714 total_ms=817
+--- swap 27/50 -> accd-v2
+[actuator] cycle 30094: registered pid 2437145 v2 token 28 (shadow)
+[accd v1 pid 2379804] snapshot at cycle 30094 given to pid 2437145
+[accd v2 pid 2437145] token 28, joined accd_2379804: state schema 1 (v1) at cycle 30094 imported as schema 2 in 21 us
+[swapd     0.11 ms] UPDATE v1 (pid 2379804, token 27) -> /system/ota/accd-v2, cycle 30094
+[swapd     3.02 ms] phase SPAWN  : pid 2437145 registered as SHADOW, token 28, v2, after 2.91 ms (state snapshot via MsgSend to accd_2379804)
+[swapd   311.03 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.067 m/s^2 (tol 0.30), 0 over
+[swapd   311.06 ms] phase HANDOFF: token 28 owns /dev/brake from cycle 30406; v1 stays warm as HOT STANDBY
+[actuator] cycle 30406: owner token 27 (v1) -> 28 (v2)
+[actuator] cycle 30911: controller token 27 pid 2379804 v1 removed (retired)
+[accd v1 pid 2379804] retired after 30793 commands
+[swapd   817.04 ms] phase PROBATION: 500 cycles clean
+[swapd   817.16 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=30094..30911 from=v1 to=v2 handoff=30406 shadow_max_div=0.0674 total_ms=817
+--- swap 28/50 -> accd-v1
+[actuator] cycle 31225: registered pid 2494490 v1 token 29 (shadow)
+[accd v2 pid 2437145] snapshot at cycle 31225 given to pid 2494490
+[accd v1 pid 2494490] token 29, joined accd_2437145: state schema 2 (v2) at cycle 31225 imported as schema 1 in 22 us
+[swapd     0.10 ms] UPDATE v2 (pid 2437145, token 28) -> /system/bin/accd-v1, cycle 31224
+[swapd     2.47 ms] phase SPAWN  : pid 2494490 registered as SHADOW, token 29, v1, after 2.36 ms (state snapshot via MsgSend to accd_2437145)
+[swapd   310.52 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.061 m/s^2 (tol 0.30), 0 over
+[swapd   310.55 ms] phase HANDOFF: token 29 owns /dev/brake from cycle 31536; v2 stays warm as HOT STANDBY
+[actuator] cycle 31536: owner token 28 (v2) -> 29 (v1)
+[swapd   455.64 ms] phase PROBATION: FAULT at cycle 31676: v1 missed/late command (overrun)
+[swapd   455.67 ms] phase ROLLBACK: token 28 (v2) owns /dev/brake again from cycle 31678 (2 cycles after the fault)
+[actuator] cycle 31678: owner token 29 (v1) -> 28 (v2)
+[actuator] cycle 31679: controller token 29 pid 2494490 v1 removed (retired)
+[swapd   463.49 ms] v1 retired and killed; v2 never stopped. missed cycles during the whole update: 1
+RESULT kind=update outcome=rolled_back missed_delta=1 fallback_delta=0 late_delta=2 cycles=31224..31685 from=v2 to=v1 handoff=31536 fault_cycle=31676 rollback_cycle=31678
+--- swap 29/50 -> accd-v2
+[actuator] cycle 31998: registered pid 2551834 v2 token 30 (shadow)
+[accd v2 pid 2437145] snapshot at cycle 31998 given to pid 2551834
+[accd v2 pid 2551834] token 30, joined accd_2437145: state schema 2 (v2) at cycle 31998 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v2 (pid 2437145, token 28) -> /system/ota/accd-v2, cycle 31997
+[swapd     2.52 ms] phase SPAWN  : pid 2551834 registered as SHADOW, token 30, v2, after 2.42 ms (state snapshot via MsgSend to accd_2437145)
+[swapd   310.55 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v2 - v2| = 0.000 m/s^2 (tol 0.30), 0 over
+[swapd   310.58 ms] phase HANDOFF: token 30 owns /dev/brake from cycle 32309; v2 stays warm as HOT STANDBY
+[actuator] cycle 32309: owner token 28 (v2) -> 30 (v2)
+[actuator] cycle 32814: controller token 28 pid 2437145 v2 removed (retired)
+[accd v2 pid 2437145] retired after 32695 commands
+[swapd   816.54 ms] phase PROBATION: 500 cycles clean
+[swapd   816.63 ms] phase COMMIT : v2 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=31997..32814 from=v2 to=v2 handoff=32309 shadow_max_div=0.0000 total_ms=817
+--- swap 30/50 -> accd-v1
+[actuator] cycle 33126: registered pid 2609180 v1 token 31 (shadow)
+[accd v2 pid 2551834] snapshot at cycle 33126 given to pid 2609180
+[accd v1 pid 2609180] token 31, joined accd_2551834: state schema 2 (v2) at cycle 33126 imported as schema 1 in 19 us
+[swapd     0.13 ms] UPDATE v2 (pid 2551834, token 30) -> /system/bin/accd-v1, cycle 33126
+[swapd     3.06 ms] phase SPAWN  : pid 2609180 registered as SHADOW, token 31, v1, after 2.93 ms (state snapshot via MsgSend to accd_2551834)
+[swapd   311.07 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.066 m/s^2 (tol 0.30), 0 over
+[swapd   311.11 ms] phase HANDOFF: token 31 owns /dev/brake from cycle 33438; v2 stays warm as HOT STANDBY
+[actuator] cycle 33438: owner token 30 (v2) -> 31 (v1)
+[actuator] cycle 33943: controller token 30 pid 2551834 v2 removed (retired)
+[swapd   817.07 ms] phase PROBATION: 500 cycles clean
+[accd v2 pid 2551834] retired after 33824 commands
+[swapd   817.19 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=33126..33943 from=v2 to=v1 handoff=33438 shadow_max_div=0.0659 total_ms=817
+--- swap 31/50 -> accd-v2
+[actuator] cycle 34253: registered pid 2662427 v2 token 32 (shadow)
+[accd v1 pid 2609180] snapshot at cycle 34253 given to pid 2662427
+[accd v2 pid 2662427] token 32, joined accd_2609180: state schema 1 (v1) at cycle 34253 imported as schema 2 in 20 us
+[swapd     0.13 ms] UPDATE v1 (pid 2609180, token 31) -> /system/ota/accd-v2, cycle 34253
+[swapd     3.13 ms] phase SPAWN  : pid 2662427 registered as SHADOW, token 32, v2, after 3.00 ms (state snapshot via MsgSend to accd_2609180)
+[swapd   306.16 ms] phase SHADOW : 305 cycles compared in 303 ms, max |v2 - v1| = 0.060 m/s^2 (tol 0.30), 0 over
+[swapd   306.19 ms] phase HANDOFF: token 32 owns /dev/brake from cycle 34560; v1 stays warm as HOT STANDBY
+[actuator] cycle 34560: owner token 31 (v1) -> 32 (v2)
+[swapd   383.35 ms] phase PROBATION: FAULT at cycle 34633: v2 missed/late command (overrun)
+[swapd   383.38 ms] phase ROLLBACK: token 31 (v1) owns /dev/brake again from cycle 34635 (2 cycles after the fault)
+[actuator] cycle 34635: owner token 32 (v2) -> 31 (v1)
+[actuator] cycle 34636: controller token 32 pid 2662427 v2 removed (retired)
+[swapd   391.12 ms] v2 retired and killed; v1 never stopped. missed cycles during the whole update: 1
+RESULT kind=update outcome=rolled_back missed_delta=1 fallback_delta=0 late_delta=2 cycles=34253..34641 from=v1 to=v2 handoff=34560 fault_cycle=34633 rollback_cycle=34635
+--- swap 32/50 -> accd-v1
+[actuator] cycle 34947: registered pid 2719769 v1 token 33 (shadow)
+[accd v1 pid 2609180] snapshot at cycle 34947 given to pid 2719769
+[accd v1 pid 2719769] token 33, joined accd_2609180: state schema 1 (v1) at cycle 34947 imported as schema 1 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 2609180, token 31) -> /system/bin/accd-v1, cycle 34946
+[swapd     3.23 ms] phase SPAWN  : pid 2719769 registered as SHADOW, token 33, v1, after 3.13 ms (state snapshot via MsgSend to accd_2609180)
+[swapd   311.27 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v1| = 0.000 m/s^2 (tol 0.30), 0 over
+[swapd   311.29 ms] phase HANDOFF: token 33 owns /dev/brake from cycle 35259; v1 stays warm as HOT STANDBY
+[actuator] cycle 35259: owner token 31 (v1) -> 33 (v1)
+[actuator] cycle 35764: controller token 31 pid 2609180 v1 removed (retired)
+[accd v1 pid 2609180] retired after 35637 commands
+[swapd   817.24 ms] phase PROBATION: 500 cycles clean
+[swapd   817.33 ms] phase COMMIT : v1 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=34946..35764 from=v1 to=v1 handoff=35259 shadow_max_div=0.0000 total_ms=817
+--- swap 33/50 -> accd-v2
+[actuator] cycle 36078: registered pid 2781210 v2 token 34 (shadow)
+[accd v1 pid 2719769] snapshot at cycle 36078 given to pid 2781210
+[accd v2 pid 2781210] token 34, joined accd_2719769: state schema 1 (v1) at cycle 36078 imported as schema 2 in 14 us
+[swapd     0.10 ms] UPDATE v1 (pid 2719769, token 33) -> /system/ota/accd-v2, cycle 36077
+[swapd     2.58 ms] phase SPAWN  : pid 2781210 registered as SHADOW, token 34, v2, after 2.48 ms (state snapshot via MsgSend to accd_2719769)
+[swapd   310.59 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v2 - v1| = 0.064 m/s^2 (tol 0.30), 0 over
+[swapd   310.62 ms] phase HANDOFF: token 34 owns /dev/brake from cycle 36389; v1 stays warm as HOT STANDBY
+[actuator] cycle 36389: owner token 33 (v1) -> 34 (v2)
+[actuator] cycle 36894: controller token 33 pid 2719769 v1 removed (retired)
+[accd v1 pid 2719769] retired after 36767 commands
+[swapd   816.62 ms] phase PROBATION: 500 cycles clean
+[swapd   816.74 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=36077..36894 from=v1 to=v2 handoff=36389 shadow_max_div=0.0643 total_ms=817
+--- swap 34/50 -> accd-v1
+[actuator] cycle 37208: registered pid 2838553 v1 token 35 (shadow)
+[accd v2 pid 2781210] snapshot at cycle 37208 given to pid 2838553
+[accd v1 pid 2838553] token 35, joined accd_2781210: state schema 2 (v2) at cycle 37208 imported as schema 1 in 21 us
+[swapd     0.10 ms] UPDATE v2 (pid 2781210, token 34) -> /system/bin/accd-v1, cycle 37207
+[swapd     3.35 ms] phase SPAWN  : pid 2838553 registered as SHADOW, token 35, v1, after 3.24 ms (state snapshot via MsgSend to accd_2781210)
+[actuator] cycle 37520: owner token 34 (v2) -> 35 (v1)
+[swapd   311.35 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.060 m/s^2 (tol 0.30), 0 over
+[swapd   311.39 ms] phase HANDOFF: token 35 owns /dev/brake from cycle 37520; v2 stays warm as HOT STANDBY
+[swapd   339.49 ms] phase PROBATION: FAULT at cycle 37520: v1 missed/late command (overrun)
+[swapd   339.51 ms] phase ROLLBACK: token 34 (v2) owns /dev/brake again from cycle 37522 (2 cycles after the fault)
+[actuator] cycle 37522: owner token 35 (v1) -> 34 (v2)
+[actuator] cycle 37523: controller token 35 pid 2838553 v1 removed (retired)
+[swapd   347.33 ms] v1 retired and killed; v2 never stopped. missed cycles during the whole update: 1
+RESULT kind=update outcome=rolled_back missed_delta=1 fallback_delta=0 late_delta=2 cycles=37207..37529 from=v2 to=v1 handoff=37520 fault_cycle=37520 rollback_cycle=37522
+--- swap 35/50 -> accd-v2
+[actuator] cycle 37842: registered pid 2895897 v2 token 36 (shadow)
+[accd v2 pid 2781210] snapshot at cycle 37842 given to pid 2895897
+[accd v2 pid 2895897] token 36, joined accd_2781210: state schema 2 (v2) at cycle 37842 imported as schema 2 in 20 us
+[swapd     0.11 ms] UPDATE v2 (pid 2781210, token 34) -> /system/ota/accd-v2, cycle 37841
+[swapd     3.39 ms] phase SPAWN  : pid 2895897 registered as SHADOW, token 36, v2, after 3.28 ms (state snapshot via MsgSend to accd_2781210)
+[swapd   311.42 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v2| = 0.000 m/s^2 (tol 0.30), 0 over
+[swapd   311.45 ms] phase HANDOFF: token 36 owns /dev/brake from cycle 38154; v2 stays warm as HOT STANDBY
+[actuator] cycle 38154: owner token 34 (v2) -> 36 (v2)
+[actuator] cycle 38659: controller token 34 pid 2781210 v2 removed (retired)
+[swapd   817.39 ms] phase PROBATION: 500 cycles clean
+[accd v2 pid 2781210] retired after 38531 commands
+[swapd   817.50 ms] phase COMMIT : v2 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=37841..38659 from=v2 to=v2 handoff=38154 shadow_max_div=0.0000 total_ms=817
+--- swap 36/50 -> accd-v1
+[actuator] cycle 38972: registered pid 2953242 v1 token 37 (shadow)
+[accd v2 pid 2895897] snapshot at cycle 38972 given to pid 2953242
+[accd v1 pid 2953242] token 37, joined accd_2895897: state schema 2 (v2) at cycle 38972 imported as schema 1 in 23 us
+[swapd     0.10 ms] UPDATE v2 (pid 2895897, token 36) -> /system/bin/accd-v1, cycle 38972
+[swapd     3.01 ms] phase SPAWN  : pid 2953242 registered as SHADOW, token 37, v1, after 2.90 ms (state snapshot via MsgSend to accd_2895897)
+[swapd   310.99 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.151 m/s^2 (tol 0.30), 0 over
+[swapd   311.02 ms] phase HANDOFF: token 37 owns /dev/brake from cycle 39284; v2 stays warm as HOT STANDBY
+[actuator] cycle 39284: owner token 36 (v2) -> 37 (v1)
+[actuator] cycle 39789: controller token 36 pid 2895897 v2 removed (retired)
+[accd v2 pid 2895897] retired after 39661 commands
+[swapd   816.99 ms] phase PROBATION: 500 cycles clean
+[swapd   817.07 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=38972..39789 from=v2 to=v1 handoff=39284 shadow_max_div=0.1513 total_ms=817
+--- swap 37/50 -> accd-v2
+[actuator] cycle 40102: registered pid 3006489 v2 token 38 (shadow)
+[accd v1 pid 2953242] snapshot at cycle 40102 given to pid 3006489
+[accd v2 pid 3006489] token 38, joined accd_2953242: state schema 1 (v1) at cycle 40102 imported as schema 2 in 21 us
+[swapd     0.10 ms] UPDATE v1 (pid 2953242, token 37) -> /system/ota/accd-v2, cycle 40102
+[swapd     2.96 ms] phase SPAWN  : pid 3006489 registered as SHADOW, token 38, v2, after 2.86 ms (state snapshot via MsgSend to accd_2953242)
+[swapd   310.97 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.115 m/s^2 (tol 0.30), 0 over
+[swapd   311.00 ms] phase HANDOFF: token 38 owns /dev/brake from cycle 40414; v1 stays warm as HOT STANDBY
+[actuator] cycle 40414: owner token 37 (v1) -> 38 (v2)
+[actuator] cycle 40919: controller token 37 pid 2953242 v1 removed (retired)
+[accd v1 pid 2953242] retired after 40791 commands
+[swapd   816.96 ms] phase PROBATION: 500 cycles clean
+[swapd   817.05 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=40102..40919 from=v1 to=v2 handoff=40414 shadow_max_div=0.1148 total_ms=817
+--- swap 38/50 -> accd-v1
+[actuator] cycle 41233: registered pid 3067930 v1 token 39 (shadow)
+[accd v2 pid 3006489] snapshot at cycle 41233 given to pid 3067930
+[accd v1 pid 3067930] token 39, joined accd_3006489: state schema 2 (v2) at cycle 41233 imported as schema 1 in 14 us
+[swapd     0.10 ms] UPDATE v2 (pid 3006489, token 38) -> /system/bin/accd-v1, cycle 41232
+[swapd     2.61 ms] phase SPAWN  : pid 3067930 registered as SHADOW, token 39, v1, after 2.51 ms (state snapshot via MsgSend to accd_3006489)
+[swapd   310.64 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.128 m/s^2 (tol 0.30), 0 over
+[swapd   310.67 ms] phase HANDOFF: token 39 owns /dev/brake from cycle 41544; v2 stays warm as HOT STANDBY
+[actuator] cycle 41544: owner token 38 (v2) -> 39 (v1)
+[actuator] cycle 42049: controller token 38 pid 3006489 v2 removed (retired)
+[accd v2 pid 3006489] retired after 41921 commands
+[swapd   816.63 ms] phase PROBATION: 500 cycles clean
+[swapd   816.73 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=41232..42049 from=v2 to=v1 handoff=41544 shadow_max_div=0.1279 total_ms=817
+--- swap 39/50 -> accd-v2
+[actuator] cycle 42362: registered pid 3125273 v2 token 40 (shadow)
+[accd v1 pid 3067930] snapshot at cycle 42362 given to pid 3125273
+[accd v2 pid 3125273] token 40, joined accd_3067930: state schema 1 (v1) at cycle 42362 imported as schema 2 in 20 us
+[swapd     0.11 ms] UPDATE v1 (pid 3067930, token 39) -> /system/ota/accd-v2, cycle 42362
+[swapd     3.02 ms] phase SPAWN  : pid 3125273 registered as SHADOW, token 40, v2, after 2.91 ms (state snapshot via MsgSend to accd_3067930)
+[swapd   311.01 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.090 m/s^2 (tol 0.30), 0 over
+[swapd   311.04 ms] phase HANDOFF: token 40 owns /dev/brake from cycle 42674; v1 stays warm as HOT STANDBY
+[actuator] cycle 42674: owner token 39 (v1) -> 40 (v2)
+[actuator] cycle 43179: controller token 39 pid 3067930 v1 removed (retired)
+[accd v1 pid 3067930] retired after 43051 commands
+[swapd   817.02 ms] phase PROBATION: 500 cycles clean
+[swapd   817.11 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=42362..43179 from=v1 to=v2 handoff=42674 shadow_max_div=0.0903 total_ms=817
+--- swap 40/50 -> accd-v1
+[actuator] cycle 43492: registered pid 3182618 v1 token 41 (shadow)
+[accd v2 pid 3125273] snapshot at cycle 43492 given to pid 3182618
+[accd v1 pid 3182618] token 41, joined accd_3125273: state schema 2 (v2) at cycle 43492 imported as schema 1 in 20 us
+[swapd     0.11 ms] UPDATE v2 (pid 3125273, token 40) -> /system/bin/accd-v1, cycle 43491
+[swapd     2.54 ms] phase SPAWN  : pid 3182618 registered as SHADOW, token 41, v1, after 2.43 ms (state snapshot via MsgSend to accd_3125273)
+[swapd   310.53 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.070 m/s^2 (tol 0.30), 0 over
+[swapd   310.56 ms] phase HANDOFF: token 41 owns /dev/brake from cycle 43803; v2 stays warm as HOT STANDBY
+[actuator] cycle 43803: owner token 40 (v2) -> 41 (v1)
+[actuator] cycle 44308: controller token 40 pid 3125273 v2 removed (retired)
+[accd v2 pid 3125273] retired after 44180 commands
+[swapd   816.54 ms] phase PROBATION: 500 cycles clean
+[swapd   816.64 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=43491..44308 from=v2 to=v1 handoff=43803 shadow_max_div=0.0698 total_ms=817
+--- swap 41/50 -> accd-v2
+[actuator] cycle 44620: registered pid 3239961 v2 token 42 (shadow)
+[accd v1 pid 3182618] snapshot at cycle 44620 given to pid 3239961
+[accd v2 pid 3239961] token 42, joined accd_3182618: state schema 1 (v1) at cycle 44620 imported as schema 2 in 20 us
+[swapd     0.13 ms] UPDATE v1 (pid 3182618, token 41) -> /system/ota/accd-v2, cycle 44620
+[swapd     3.14 ms] phase SPAWN  : pid 3239961 registered as SHADOW, token 42, v2, after 3.01 ms (state snapshot via MsgSend to accd_3182618)
+[swapd   311.14 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.106 m/s^2 (tol 0.30), 0 over
+[swapd   311.17 ms] phase HANDOFF: token 42 owns /dev/brake from cycle 44932; v1 stays warm as HOT STANDBY
+[actuator] cycle 44932: owner token 41 (v1) -> 42 (v2)
+[actuator] cycle 45437: controller token 41 pid 3182618 v1 removed (retired)
+[accd v1 pid 3182618] retired after 45309 commands
+[swapd   817.14 ms] phase PROBATION: 500 cycles clean
+[swapd   817.24 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=44620..45437 from=v1 to=v2 handoff=44932 shadow_max_div=0.1062 total_ms=817
+--- swap 42/50 -> accd-v1
+[actuator] cycle 45751: registered pid 3297306 v1 token 43 (shadow)
+[accd v2 pid 3239961] snapshot at cycle 45751 given to pid 3297306
+[accd v1 pid 3297306] token 43, joined accd_3239961: state schema 2 (v2) at cycle 45751 imported as schema 1 in 20 us
+[swapd     0.13 ms] UPDATE v2 (pid 3239961, token 42) -> /system/bin/accd-v1, cycle 45751
+[swapd     3.12 ms] phase SPAWN  : pid 3297306 registered as SHADOW, token 43, v1, after 2.99 ms (state snapshot via MsgSend to accd_3239961)
+[swapd   311.11 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.076 m/s^2 (tol 0.30), 0 over
+[swapd   311.15 ms] phase HANDOFF: token 43 owns /dev/brake from cycle 46063; v2 stays warm as HOT STANDBY
+[actuator] cycle 46063: owner token 42 (v2) -> 43 (v1)
+[actuator] cycle 46568: controller token 42 pid 3239961 v2 removed (retired)
+[accd v2 pid 3239961] retired after 46440 commands
+[swapd   817.12 ms] phase PROBATION: 500 cycles clean
+[swapd   817.19 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=45751..46568 from=v2 to=v1 handoff=46063 shadow_max_div=0.0758 total_ms=817
+--- swap 43/50 -> accd-v2
+[actuator] cycle 46880: registered pid 3354649 v2 token 44 (shadow)
+[accd v1 pid 3297306] snapshot at cycle 46880 given to pid 3354649
+[accd v2 pid 3354649] token 44, joined accd_3297306: state schema 1 (v1) at cycle 46880 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 3297306, token 43) -> /system/ota/accd-v2, cycle 46879
+[swapd     3.25 ms] phase SPAWN  : pid 3354649 registered as SHADOW, token 44, v2, after 3.15 ms (state snapshot via MsgSend to accd_3297306)
+[swapd   311.25 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v2 - v1| = 0.073 m/s^2 (tol 0.30), 0 over
+[swapd   311.27 ms] phase HANDOFF: token 44 owns /dev/brake from cycle 47192; v1 stays warm as HOT STANDBY
+[actuator] cycle 47192: owner token 43 (v1) -> 44 (v2)
+[actuator] cycle 47697: controller token 43 pid 3297306 v1 removed (retired)
+[accd v1 pid 3297306] retired after 47569 commands
+[swapd   817.23 ms] phase PROBATION: 500 cycles clean
+[swapd   817.32 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=46879..47697 from=v1 to=v2 handoff=47192 shadow_max_div=0.0730 total_ms=817
+--- swap 44/50 -> accd-v1
+[actuator] cycle 48011: registered pid 3411994 v1 token 45 (shadow)
+[accd v2 pid 3354649] snapshot at cycle 48011 given to pid 3411994
+[accd v1 pid 3411994] token 45, joined accd_3354649: state schema 2 (v2) at cycle 48011 imported as schema 1 in 20 us
+[swapd     0.10 ms] UPDATE v2 (pid 3354649, token 44) -> /system/bin/accd-v1, cycle 48010
+[swapd     2.52 ms] phase SPAWN  : pid 3411994 registered as SHADOW, token 45, v1, after 2.42 ms (state snapshot via MsgSend to accd_3354649)
+[swapd   310.54 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v1 - v2| = 0.077 m/s^2 (tol 0.30), 0 over
+[swapd   310.57 ms] phase HANDOFF: token 45 owns /dev/brake from cycle 48322; v2 stays warm as HOT STANDBY
+[actuator] cycle 48322: owner token 44 (v2) -> 45 (v1)
+[actuator] cycle 48827: controller token 44 pid 3354649 v2 removed (retired)
+[accd v2 pid 3354649] retired after 48699 commands
+[swapd   816.52 ms] phase PROBATION: 500 cycles clean
+[swapd   816.61 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=48010..48827 from=v2 to=v1 handoff=48322 shadow_max_div=0.0772 total_ms=817
+--- swap 45/50 -> accd-v2
+[actuator] cycle 49140: registered pid 3469337 v2 token 46 (shadow)
+[accd v1 pid 3411994] snapshot at cycle 49140 given to pid 3469337
+[accd v2 pid 3469337] token 46, joined accd_3411994: state schema 1 (v1) at cycle 49140 imported as schema 2 in 20 us
+[swapd     0.10 ms] UPDATE v1 (pid 3411994, token 45) -> /system/ota/accd-v2, cycle 49140
+[swapd     2.87 ms] phase SPAWN  : pid 3469337 registered as SHADOW, token 46, v2, after 2.76 ms (state snapshot via MsgSend to accd_3411994)
+[swapd   310.89 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.088 m/s^2 (tol 0.30), 0 over
+[swapd   310.91 ms] phase HANDOFF: token 46 owns /dev/brake from cycle 49452; v1 stays warm as HOT STANDBY
+[actuator] cycle 49452: owner token 45 (v1) -> 46 (v2)
+[actuator] cycle 49957: controller token 45 pid 3411994 v1 removed (retired)
+[accd v1 pid 3411994] retired after 49829 commands
+[swapd   816.87 ms] phase PROBATION: 500 cycles clean
+[swapd   816.97 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=49140..49957 from=v1 to=v2 handoff=49452 shadow_max_div=0.0877 total_ms=817
+--- swap 46/50 -> accd-v1
+[actuator] cycle 50270: registered pid 3526682 v1 token 47 (shadow)
+[accd v2 pid 3469337] snapshot at cycle 50270 given to pid 3526682
+[accd v1 pid 3526682] token 47, joined accd_3469337: state schema 2 (v2) at cycle 50270 imported as schema 1 in 20 us
+[swapd     0.10 ms] UPDATE v2 (pid 3469337, token 46) -> /system/bin/accd-v1, cycle 50269
+[swapd     3.28 ms] phase SPAWN  : pid 3526682 registered as SHADOW, token 47, v1, after 3.17 ms (state snapshot via MsgSend to accd_3469337)
+[swapd   311.29 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.086 m/s^2 (tol 0.30), 0 over
+[swapd   311.32 ms] phase HANDOFF: token 47 owns /dev/brake from cycle 50582; v2 stays warm as HOT STANDBY
+[actuator] cycle 50582: owner token 46 (v2) -> 47 (v1)
+[actuator] cycle 51087: controller token 46 pid 3469337 v2 removed (retired)
+[accd v2 pid 3469337] retired after 50959 commands
+[swapd   817.28 ms] phase PROBATION: 500 cycles clean
+[swapd   817.36 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=50269..51087 from=v2 to=v1 handoff=50582 shadow_max_div=0.0863 total_ms=817
+--- swap 47/50 -> accd-v2
+[actuator] cycle 51399: registered pid 3584025 v2 token 48 (shadow)
+[accd v1 pid 3526682] snapshot at cycle 51399 given to pid 3584025
+[accd v2 pid 3584025] token 48, joined accd_3526682: state schema 1 (v1) at cycle 51399 imported as schema 2 in 31 us
+[swapd     0.10 ms] UPDATE v1 (pid 3526682, token 47) -> /system/ota/accd-v2, cycle 51399
+[swapd     2.79 ms] phase SPAWN  : pid 3584025 registered as SHADOW, token 48, v2, after 2.69 ms (state snapshot via MsgSend to accd_3526682)
+[swapd   310.81 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v2 - v1| = 0.087 m/s^2 (tol 0.30), 0 over
+[swapd   310.84 ms] phase HANDOFF: token 48 owns /dev/brake from cycle 51711; v1 stays warm as HOT STANDBY
+[actuator] cycle 51711: owner token 47 (v1) -> 48 (v2)
+[actuator] cycle 52216: controller token 47 pid 3526682 v1 removed (retired)
+[accd v1 pid 3526682] retired after 52088 commands
+[swapd   816.79 ms] phase PROBATION: 500 cycles clean
+[swapd   816.88 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=51399..52216 from=v1 to=v2 handoff=51711 shadow_max_div=0.0871 total_ms=817
+--- swap 48/50 -> accd-v1
+[actuator] cycle 52530: registered pid 3641372 v1 token 49 (shadow)
+[accd v2 pid 3584025] snapshot at cycle 52530 given to pid 3641372
+[accd v1 pid 3641372] token 49, joined accd_3584025: state schema 2 (v2) at cycle 52530 imported as schema 1 in 12 us
+[swapd     0.10 ms] UPDATE v2 (pid 3584025, token 48) -> /system/bin/accd-v1, cycle 52529
+[swapd     3.41 ms] phase SPAWN  : pid 3641372 registered as SHADOW, token 49, v1, after 3.31 ms (state snapshot via MsgSend to accd_3584025)
+[swapd   311.42 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.066 m/s^2 (tol 0.30), 0 over
+[swapd   311.45 ms] phase HANDOFF: token 49 owns /dev/brake from cycle 52842; v2 stays warm as HOT STANDBY
+[actuator] cycle 52842: owner token 48 (v2) -> 49 (v1)
+[actuator] cycle 53347: controller token 48 pid 3584025 v2 removed (retired)
+[accd v2 pid 3584025] retired after 53219 commands
+[swapd   817.40 ms] phase PROBATION: 500 cycles clean
+[swapd   817.49 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=52529..53347 from=v2 to=v1 handoff=52842 shadow_max_div=0.0664 total_ms=817
+--- swap 49/50 -> accd-v2
+[actuator] cycle 53658: registered pid 3698713 v2 token 50 (shadow)
+[accd v1 pid 3641372] snapshot at cycle 53658 given to pid 3698713
+[accd v2 pid 3698713] token 50, joined accd_3641372: state schema 1 (v1) at cycle 53658 imported as schema 2 in 19 us
+[swapd     0.12 ms] UPDATE v1 (pid 3641372, token 49) -> /system/ota/accd-v2, cycle 53658
+[swapd     3.07 ms] phase SPAWN  : pid 3698713 registered as SHADOW, token 50, v2, after 2.95 ms (state snapshot via MsgSend to accd_3641372)
+[swapd   311.09 ms] phase SHADOW : 306 cycles compared in 308 ms, max |v2 - v1| = 0.066 m/s^2 (tol 0.30), 0 over
+[swapd   311.12 ms] phase HANDOFF: token 50 owns /dev/brake from cycle 53970; v1 stays warm as HOT STANDBY
+[actuator] cycle 53970: owner token 49 (v1) -> 50 (v2)
+[actuator] cycle 54475: controller token 49 pid 3641372 v1 removed (retired)
+[accd v1 pid 3641372] retired after 54347 commands
+[swapd   817.07 ms] phase PROBATION: 500 cycles clean
+[swapd   817.15 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=4 cycles=53658..54475 from=v1 to=v2 handoff=53970 shadow_max_div=0.0663 total_ms=817
+--- swap 50/50 -> accd-v1
+[actuator] cycle 54787: registered pid 3751962 v1 token 51 (shadow)
+[accd v2 pid 3698713] snapshot at cycle 54787 given to pid 3751962
+[accd v1 pid 3751962] token 51, joined accd_3698713: state schema 2 (v2) at cycle 54787 imported as schema 1 in 19 us
+[swapd     0.10 ms] UPDATE v2 (pid 3698713, token 50) -> /system/bin/accd-v1, cycle 54786
+[swapd     3.27 ms] phase SPAWN  : pid 3751962 registered as SHADOW, token 51, v1, after 3.17 ms (state snapshot via MsgSend to accd_3698713)
+[swapd   311.28 ms] phase SHADOW : 310 cycles compared in 308 ms, max |v1 - v2| = 0.059 m/s^2 (tol 0.30), 0 over
+[swapd   311.31 ms] phase HANDOFF: token 51 owns /dev/brake from cycle 55099; v2 stays warm as HOT STANDBY
+[actuator] cycle 55099: owner token 50 (v2) -> 51 (v1)
+[actuator] cycle 55604: controller token 50 pid 3698713 v2 removed (retired)
+[accd v2 pid 3698713] retired after 55472 commands
+[swapd   817.26 ms] phase PROBATION: 500 cycles clean
+[swapd   817.35 ms] phase COMMIT : v2 retired (ACCD_EXIT), v1 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=54786..55604 from=v2 to=v1 handoff=55099 shadow_max_div=0.0589 total_ms=817
+--- swap while the lead car brakes hard -> accd-v2
+[swapd 12283.92 ms] cycle 68201: simulated time 8.201 s into the 30 s traffic pattern
+[actuator] cycle 68206: registered pid 3829785 v2 token 52 (shadow)
+[accd v1 pid 3751962] snapshot at cycle 68206 given to pid 3829785
+[accd v2 pid 3829785] token 52, joined accd_3751962: state schema 1 (v1) at cycle 68206 imported as schema 2 in 19 us
+[swapd     0.11 ms] UPDATE v1 (pid 3751962, token 51) -> /system/ota/accd-v2, cycle 68205
+[swapd     2.57 ms] phase SPAWN  : pid 3829785 registered as SHADOW, token 52, v2, after 2.45 ms (state snapshot via MsgSend to accd_3751962)
+[swapd   310.58 ms] phase SHADOW : 309 cycles compared in 308 ms, max |v2 - v1| = 0.171 m/s^2 (tol 0.30), 0 over
+[swapd   310.60 ms] phase HANDOFF: token 52 owns /dev/brake from cycle 68517; v1 stays warm as HOT STANDBY
+[actuator] cycle 68517: owner token 51 (v1) -> 52 (v2)
+[actuator] cycle 69022: controller token 51 pid 3751962 v1 removed (retired)
+[accd v1 pid 3751962] retired after 68890 commands
+[swapd   816.55 ms] phase PROBATION: 500 cycles clean
+[swapd   816.64 ms] phase COMMIT : v1 retired (ACCD_EXIT), v2 is the only controller. total 817 ms, missed cycles: 0
+RESULT kind=update outcome=committed missed_delta=0 fallback_delta=0 late_delta=0 cycles=68205..69022 from=v1 to=v2 handoff=68517 shadow_max_div=0.1705 total_ms=817
+[actuator] SUMMARY cycles=70921 missed=24 fallback=0 late=34 dup=0 rejected=1 envelope=0 handoffs=58 faults=7 skipped_periods=648 active_lat_mean_us=11.1 active_lat_max_us=380.1 release_jitter_max_us=10277.0
+[actuator] wrote /data/ota/run1/B.csv (70921 cycles) and /data/ota/run1/B.csv.marks
+[accd v2 pid 3829785] actuator stopped

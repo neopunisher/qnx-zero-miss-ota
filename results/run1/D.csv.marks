@@ -1,0 +1,36 @@
+cycle,text
+104,register tok=1 v1 claim
+105,owner=1 v1
+2119,naive: stop v1
+2120,register tok=2 v2 claim
+2121,owner=2 v2
+3639,naive: stop v2
+3640,register tok=3 v1 claim
+3641,owner=3 v1
+5157,naive: stop v1
+5158,register tok=4 v2 claim
+5159,owner=4 v2
+6676,naive: stop v2
+6676,register tok=5 v1 claim
+6677,owner=5 v1
+8193,naive: stop v1
+8194,register tok=6 v2 claim
+8195,owner=6 v2
+9711,naive: stop v2
+9712,register tok=7 v1 claim
+9713,owner=7 v1
+11229,naive: stop v1
+11230,register tok=8 v2 claim
+11231,owner=8 v2
+12747,naive: stop v2
+12748,register tok=9 v1 claim
+12749,owner=9 v1
+14265,naive: stop v1
+14266,register tok=10 v2 claim
+14267,owner=10 v2
+15794,naive: stop v2
+15795,register tok=11 v1 claim
+15796,owner=11 v1
+38507,naive: stop v1
+38507,register tok=12 v2 claim
+38508,owner=12 v2
