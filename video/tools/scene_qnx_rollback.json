@@ -1,0 +1,6 @@
+[
+ {"comment": "a faulty update: v3 passes the shadow check but has a latent overrun bug"},
+ {"run": "swapd --probation 3000 update /system/ota/accd-v3bad --bug-after 1000"},
+ {"run": "swapd status"},
+ {"pause": 1.5}
+]

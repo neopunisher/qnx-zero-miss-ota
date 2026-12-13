@@ -1,0 +1,23 @@
+[
+ {
+  "comment": "for comparison, the usual way: stop the old controller, start the new one"
+ },
+ {
+  "run": "swapd naive /system/ota/accd-v2"
+ },
+ {
+  "run": "slay -s INT actuator; sleep 1; grep SUMMARY /data/ota/video/actuator.log"
+ },
+ {
+  "hidden": "slay -f -Q loadgen accd-v1 accd-v2"
+ },
+ {
+  "comment": "the actuator logged every ownership change to the QNX system log (slog2)"
+ },
+ {
+  "run": "slog2info | grep ota_actuator | tr -s ' ' | cut -d' ' -f3,6- | tail -6"
+ },
+ {
+  "pause": 2
+ }
+]

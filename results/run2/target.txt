@@ -1,0 +1,15 @@
+QNX ota-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+CPU:X86_64 Release:8.0.0  FreeMem:1873MB/2047MB BootTime:Dec 13 03:25:45 UTC 2026
+Processes: 21, Threads: 124
+Processor1: 8848946 AMD-Zen2-Ryzen-3xxx Stepping 0 3792MHz FPU 
+Processor2: 8848946 AMD-Zen2-Ryzen-3xxx Stepping 0 3792MHz FPU 
+
+-rwxr-xr-x  1 root root 49928 2026-12-13 03:00 /system/bin/accd-v1
+-rwxr-xr-x  1 root root 59712 2026-12-13 03:07 /system/bin/actuator
+-rwxr-xr-x  1 root root 27784 2026-12-13 03:00 /system/bin/swapd
+
+/system/ota:
+total 196
+-rwxr-xr-x  1 root root 49928 2026-12-13 03:00 accd-v2
+-rwxr-xr-x  1 root root 49992 2026-12-13 03:00 accd-v3bad

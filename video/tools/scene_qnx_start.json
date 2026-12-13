@@ -1,0 +1,26 @@
+[
+ {
+  "run": "uname -a"
+ },
+ {
+  "comment": "installed: actuator (/dev/brake), ACC controller v1, swapd. Downloaded: two updates"
+ },
+ {
+  "run": "ls /system/bin/actuator /system/bin/accd-v1 /system/bin/swapd /system/ota/"
+ },
+ {
+  "comment": "the actuator is up (1 kHz tick thread at priority 63); load runs at priority 10"
+ },
+ {
+  "run": "cat /data/ota/video/actuator.log; pidin -p actuator"
+ },
+ {
+  "run": "swapd start /system/bin/accd-v1"
+ },
+ {
+  "run": "sleep 3; swapd status"
+ },
+ {
+  "pause": 1.5
+ }
+]

@@ -1,0 +1,171 @@
+1
+00:00:03,400 --> 00:00:05,425
+Cars get software updates over the air.
+
+2
+00:00:05,475 --> 00:00:10,160
+But the controller behind the brakes runs a thousand times a second, and the usual way to
+
+3
+00:00:10,210 --> 00:00:12,820
+update it is to stop it and start the new version.
+
+4
+00:00:12,870 --> 00:00:15,906
+That misses cycles and throws away the controller's state.
+
+5
+00:00:15,956 --> 00:00:19,151
+This project updates it while it drives, without missing one.
+
+6
+00:00:20,101 --> 00:00:21,116
+This is QNX 8.0.
+
+7
+00:00:21,166 --> 00:00:27,706
+The actuator owns /dev/brake, a resource manager that simulates a car with adaptive cruise control,
+
+8
+00:00:27,756 --> 00:00:29,170
+following another car.
+
+9
+00:00:29,220 --> 00:00:34,762
+Its tick thread, at priority sixty-three, releases the controller every millisecond.
+
+10
+00:00:34,812 --> 00:00:37,225
+Background load runs at priority ten.
+
+11
+00:00:37,275 --> 00:00:39,022
+swapd starts controller v1.
+
+12
+00:00:43,468 --> 00:00:44,412
+Now the update.
+
+13
+00:00:44,462 --> 00:00:45,473
+swapd spawns v2.
+
+14
+00:00:45,523 --> 00:00:50,645
+It registers as a shadow, asks v1 for its state with MsgSend, and migrates it.
+
+15
+00:00:50,695 --> 00:00:56,016
+For five hundred cycles both compute, and the actuator compares them every cycle.
+
+16
+00:00:56,066 --> 00:01:01,454
+Then the owner token moves between two cycles, and v1 stays warm as a hot standby.
+
+17
+00:01:01,504 --> 00:01:02,714
+Zero missed cycles.
+
+18
+00:01:03,664 --> 00:01:04,565
+A faulty update.
+
+19
+00:01:04,615 --> 00:01:09,500
+v3 passes the shadow check, but a latent bug makes it overrun once it is in charge.
+
+20
+00:01:09,550 --> 00:01:15,802
+The actuator uses the standby's command for those cycles, and swapd hands the token back two cycles later.
+
+21
+00:01:15,852 --> 00:01:16,872
+Still zero missed.
+
+22
+00:01:17,822 --> 00:01:19,743
+For comparison, the usual way:
+
+23
+00:01:19,793 --> 00:01:20,860
+stop and restart.
+
+24
+00:01:20,910 --> 00:01:27,429
+Even on QNX, where that takes nine milliseconds, cycles are missed, and the new process starts cold.
+
+25
+00:01:27,479 --> 00:01:30,450
+Every handoff also went to the QNX system log.
+
+26
+00:01:37,722 --> 00:01:38,433
+How it works:
+
+27
+00:01:38,483 --> 00:01:43,352
+only the token holder's commands actuate, and the switch happens between two cycles.
+
+28
+00:01:43,402 --> 00:01:48,564
+A newer version always runs one priority below the proven one, so a runaway update cannot
+
+29
+00:01:48,614 --> 00:01:49,969
+starve its own fallback.
+
+30
+00:01:50,019 --> 00:01:52,955
+And nothing on the real-time path touches the disk.
+
+31
+00:01:53,005 --> 00:01:55,122
+Our first run found exactly that bug.
+
+32
+00:01:56,072 --> 00:01:57,969
+The measured run, all under load:
+
+33
+00:01:58,019 --> 00:02:02,748
+101 live updates, zero missed cycles, and the worst command latency was a hundred
+
+34
+00:02:02,798 --> 00:02:05,580
+microseconds against a one millisecond deadline.
+
+35
+00:02:05,630 --> 00:02:08,648
+Eleven faulty updates, all rolled back, zero missed.
+
+36
+00:02:08,698 --> 00:02:12,070
+Naive restarts missed thirty-one cycles in eleven updates.
+
+37
+00:02:12,120 --> 00:02:17,144
+And when the lead car brakes hard, the cold restart dropped the brake command to zero.
+
+38
+00:02:17,194 --> 00:02:18,383
+The hot swap kept it.
+
+39
+00:02:19,333 --> 00:02:20,767
+Plain C on QNX 8.0:
+
+40
+00:02:20,817 --> 00:02:25,296
+resource managers, message passing, pulses and SCHED_FIFO.
+
+41
+00:02:25,346 --> 00:02:30,059
+Measured in a QEMU guest on a busy shared host, not in a car.
+
+42
+00:02:30,109 --> 00:02:33,963
+Zero-miss OTA, built for the QNX Global Hackathon.
+
+43
+00:02:34,013 --> 00:02:35,525
+Thanks for watching.

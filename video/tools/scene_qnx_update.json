@@ -1,0 +1,7 @@
+[
+ {"comment": "live update to v2 while v1 drives the car at 1 kHz"},
+ {"run": "swapd update /system/ota/accd-v2"},
+ {"run": "tail -3 /data/ota/accd.log"},
+ {"run": "swapd status"},
+ {"pause": 1.5}
+]
