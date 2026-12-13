@@ -1,7 +1,7 @@
 # Devpost entry text: Zero-miss OTA
 
 Paste-ready text for the Devpost form. Numbers come from the **QNX 8.0** run in `results/run2/` (Dec 13, 2026).
-Only `[[REPO URL]]` and `[[YOUTUBE URL]]` are left to fill.
+Only `[[YOUTUBE URL]]` is left to fill.
 
 ---
 
@@ -120,7 +120,7 @@ effect on the vehicle, and with an automatic way back when the update is bad.
 
 ## Links
 
-- Code (public, MIT): [[REPO URL]]
+- Code (public, MIT): https://github.com/neopunisher/qnx-zero-miss-ota
 - Demo video (YouTube, public, 2:36): [[YOUTUBE URL]]
 
 ## QNX evidence (where reviewers can verify the QNX connection)
@@ -148,9 +148,8 @@ effect on the vehicle, and with an automatic way back when the update is bad.
 
 ## Carter must confirm
 
-- [ ] Create a **new** public repo under CarterCole (suggested name: `qnx-zero-miss-ota`), push this directory, and check that the
-      MIT license shows in the About section.
-- [ ] Fill `[[REPO URL]]` and `[[YOUTUBE URL]]`; search for `[[` before submitting.
+- [x] Public repo created and pushed: https://github.com/neopunisher/qnx-zero-miss-ota (MIT license detected by GitHub).
+- [ ] Fill `[[YOUTUBE URL]]`; search for `[[` before submitting.
 - [ ] Watch `video/out/ota-swap-demo.mp4` once (2:36, synthetic CC0 voice, captions burned in; `ota-swap-demo.srt` can be uploaded
       as a caption track). Upload it to YouTube as **public**.
 - [ ] Category: Automotive & Mobility.

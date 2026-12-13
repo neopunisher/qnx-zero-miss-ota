@@ -54,4 +54,4 @@ Numbers are from `results/run2` (QNX 8.0 x86_64 guest, QEMU/KVM, 2 vCPUs, under 
 - The first run found our own bug: a log `fflush` in the tick thread missed the handoff cycle in 4 of 51 swaps. Fixed and documented.
 - Next: a real bus (CAN-FD or Ethernet) to a separate controller board, signed packages, model-based checks for intentional
   behaviour changes.
-- Repo: [[REPO URL]] · Video: [[YOUTUBE URL]]
+- Repo: https://github.com/neopunisher/qnx-zero-miss-ota · Video: [[YOUTUBE URL]]
